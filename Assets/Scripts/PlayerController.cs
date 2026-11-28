@@ -9,33 +9,35 @@ using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
+    [Header("Movement")]
     [SerializeField] private float moveSpeed = 1f;
-    [SerializeField] private float interactionRadius = 0.1f;
-    [SerializeField] private LayerMask interactionLayers;
-
     [SerializeField] private float hopForce = 0.5f;
     [SerializeField] private float dashForce = 1f;
     [SerializeField] private float slideSpeed = 2f;
     [SerializeField] private float slideDuration = 1.0f;
     [SerializeField] private float slideCooldown = 0.5f;
-
-    [SerializeField] private GameObject slideParticleEffect;
-
-    [SerializeField] private float itemThrowHeight = 1f;
-    //[SerializeField] private float itemThrowForce = 4f;
-    [SerializeField] private float itemThrowSpeed = 10f;
+    [SerializeField] private float slipForce = 1f;
     [SerializeField] private float stunDuration = 2f;
-    [SerializeField] private GameObject stunParticlePrefab;
 
+    [Header("Item Interaction")]
+    [SerializeField] private LayerMask interactionLayers;
+    [SerializeField] private float interactionRadius = 0.1f;
+    [SerializeField] private float itemThrowHeight = 1f;
+    [SerializeField] private float itemThrowSpeed = 10f;
+
+    [Header("Visuals")]
+    [SerializeField] private GameObject stunParticlePrefab;
+    [SerializeField] private GameObject slideParticleEffect;
     [SerializeField] private GameObject hat;
     [SerializeField] private ScreenSpaceIcon playstationInputIcon;
     [SerializeField] private ScreenSpaceIcon xboxInputIcon;
+    [SerializeField] private GameObject weightDisplay;
+    
     private ScreenSpaceIcon inputIcon;
-
-
     private ThrowIndication throwIndication;
 
     private float slideTimer;
+    private bool inTask = false;
     private bool isSliding = false;
     private bool isStunned = false;
 
@@ -55,9 +57,6 @@ public class PlayerController : MonoBehaviour
 
     private bool isChargingThrow;
 
-    [SerializeField] private bool inTask = false;
-
-    [SerializeField] private GameObject weightDisplay;
 
     private void Awake()
     {
@@ -78,7 +77,8 @@ public class PlayerController : MonoBehaviour
         throwAction.canceled -= OnThrowCanceled;
         
     }
-
+    
+    //Item throwing handled in item script, this input calls the charge throw to start
     private void OnThrowStarted(InputAction.CallbackContext context)
     {
         if (heldItem == null) return;
@@ -87,9 +87,9 @@ public class PlayerController : MonoBehaviour
         heldItem.BeginCharge();
     }
 
+    //When the input is released the item gets the throw direction and forces from the player and is called to throw
     private void OnThrowCanceled(InputAction.CallbackContext context)
     {
-
         if (heldItem == null || !isChargingThrow) return;
 
         isChargingThrow = false;
@@ -114,21 +114,20 @@ public class PlayerController : MonoBehaviour
             heldItem = null;
         }
         
-      
-        
-
     }
 
-
+    //Basic get movement input and direction
     public void OnMove(InputValue value)
     {
         movementInput = value.Get<Vector2>();
+
+        //lastMoveDirection is used to keep last input direction when player is sliding or slipping
         lastMoveDirection = moveDirection;
     }
 
+    //Interaction input for the closest object/ interactable to the player
     public void OnInteract(InputValue value)
     {
-        //if (heldItem != null) return;
         if (closestObject == null) return;
         Task task;
         Item item;
@@ -171,6 +170,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    //slide input
     public void OnSlide(InputValue value)
     {
         if (!isSliding && moveDirection.magnitude > 0.1f && !isChargingThrow)
@@ -179,6 +179,7 @@ public class PlayerController : MonoBehaviour
         }
     }
     
+    //Slide coroutine adds an initial force then continues that velocity for duration of slide then waits for colldown before another slide
     private IEnumerator StartSlide()
     { 
         isSliding = true;
@@ -210,6 +211,16 @@ public class PlayerController : MonoBehaviour
         isSliding = false;
     }
 
+    //slip when collision with water and player is not
+    public void slip()
+    {
+        if (!isSliding && !isStunned)
+        {
+            rb.AddForce(moveDirection * dashForce, ForceMode.Impulse);
+        }
+    }
+
+    
     private void FixedUpdate()
     {
         InteractionDetection();
@@ -217,6 +228,7 @@ public class PlayerController : MonoBehaviour
 
         if (isChargingThrow)
         {
+            //update throw indications when charging throw and get the throw direction
             throwIndication.gameObject.SetActive(true);
             throwIndication.UpdateChargeMeter(heldItem.GetChargeRatio());
             throwIndication.UpdateArrowDirection(new Vector3(movementInput.x, 0, movementInput.y));
@@ -229,6 +241,8 @@ public class PlayerController : MonoBehaviour
             throwIndication.UpdateChargeMeter(0f);
         }
 
+        //handles movement input and moves the player
+
         moveDirection = new Vector3(movementInput.x, 0.0f, movementInput.y);
         Vector3 walkingDirection = moveDirection * moveSpeed;
 
@@ -240,7 +254,7 @@ public class PlayerController : MonoBehaviour
 
     }
 
-
+    //Detects the closest interactable object to the player and sets the input icon to that object
     private void InteractionDetection()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, interactionRadius, interactionLayers);
@@ -325,6 +339,7 @@ public class PlayerController : MonoBehaviour
         interactedObject = null;
     }
 
+    //Receives an item and sets it as the held item, disables its collider and sets its parent to the player
     public void ReceiveItem(Item item)
     {
         if (heldItem != null) 
@@ -366,16 +381,13 @@ public class PlayerController : MonoBehaviour
 
         Item temp = heldItem;
         heldItem = item;
-        
-
-
-
 
         return temp;
 
-
     }   
 
+
+    
     public void stunPlayer()
     {
         if (!isStunned)
@@ -384,6 +396,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    //stun disables player movement and actions for duration
     private IEnumerator StunCoroutine(float duration)
     {
         Instantiate(stunParticlePrefab, transform.position + Vector3.up * 1.5f, Quaternion.LookRotation(Vector3.up), transform);

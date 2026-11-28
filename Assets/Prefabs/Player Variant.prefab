@@ -549,6 +549,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3538296192908322044}
     - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
+      propertyPath: moveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
+      propertyPath: slipForce
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
+      propertyPath: stunDuration
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: weightDisplay
       value: 
       objectReference: {fileID: 6714258565171190624}

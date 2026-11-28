@@ -63,8 +63,11 @@ public class RepairTask: Task
         {
             //if(player.GetHeldItem())
             BucketItem bucket = player.GetHeldItem()?.GetComponent<BucketItem>();
-            if (bucket != null && !bucket.GetIsFull()) return; 
-            
+            if (bucket != null && !bucket.GetIsFull()) return;
+
+
+            player.slip();
+
             player.stunPlayer();
             
         }
