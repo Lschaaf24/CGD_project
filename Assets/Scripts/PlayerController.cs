@@ -359,7 +359,7 @@ public class PlayerController : MonoBehaviour
         if (heldItem.GetItemData().GetType() == typeof(FishData))
         {
             weightDisplay.SetActive(true);
-            int weight = (int)heldItem.GetItemData().GetWeight();
+            int weight = (int)heldItem.GetWeight();
             weightDisplay.GetComponentInChildren<TMP_Text>().text = weight.ToString("0");
             StartCoroutine(WeightIconTimer(1));
         }
