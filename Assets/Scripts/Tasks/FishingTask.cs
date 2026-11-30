@@ -25,6 +25,11 @@ public class FishingTask: Task
 
     bool reeling = false;
 
+    [Header ("fishing opportunity timer")]
+    [SerializeField, Min(1f)] private float opportunityDuration = 10f;
+
+    private float opportunityElapsed = 0f;
+
     float difference = 0;
 
     float lastInputTime = 0;
@@ -55,6 +60,22 @@ public class FishingTask: Task
             }
         }
 
+        // Count down only while nobody is interacting with the rod.
+        if (taskReady && !reeling && engagedPlayers.Count == 0)
+            {
+            opportunityElapsed += Time.deltaTime;
+
+            if (opportunityElapsed >= opportunityDuration)
+                {
+                ExpireFishingOpportunity();
+                return;
+                }
+            }
+        else
+        {
+            opportunityElapsed = 0f;
+        }
+
         if (!reeling) return;
 
         float inputsPerSecond = inputCount / (Time.time - startTime);
@@ -81,6 +102,27 @@ public class FishingTask: Task
         waitingIcon.SetActive(true);
         particleSystem.Play();
     }
+
+    private void ExpireFishingOpportunity()
+    {
+        opportunityElapsed = 0f;
+        elapsed_time = 0f;
+
+        taskReady = false;
+        isCompleted = true;
+
+        interval = UnityEngine.Random.Range(minInterval, maxInterval);
+
+        if (readyIcon != null)
+            readyIcon.SetActive(false);
+
+        if (waitingIcon != null)
+            waitingIcon.SetActive(true);
+
+        EventManager.Instance.ChangeCounter(
+            EventManager.SceneCounter.ReadyRods, -1);
+    }
+
 
     protected override void BeginTask() 
     {
