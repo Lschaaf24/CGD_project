@@ -33,7 +33,8 @@ Transform:
   m_LocalPosition: {x: -0.45744, y: 0.45, z: -0.12816}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2152215576550021277}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6513823399671889358
@@ -155,21 +156,54 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   diveDistance: 5
   pickupDistance: 1
+  holdItemPoint: {fileID: 2152215576550021277}
   moveSpeed: 3.5
   diveSpeed: 5
   acceleration: 2
   rotationSpeed: 3
   diveHeight: 3
   diveArc: 2
-  bobAmount: 0.2
+  bobAmount: 1
   bobSpeed: 2
   bankingAmount: 25
-  escapeSpeed: 3
-  escapeHeight: 3
-  preDiveDuration: 5
-  preDiveRadius: 7
-  collectedWaitTime: 5
+  preDiveDuration: 10
+  preDiveRadius: 5
+  escapeHeight: 4
+  collectedWaitTime: 10
   collectedRadius: 7
-  escapeDuration: 2.5
+  escapeDuration: 3
   escapeDistance: 8
   escapeArcHeight: 2
+  orbitLoops: 2
+  centerMap: {fileID: 0}
+--- !u!1 &4208706845614106945
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2152215576550021277}
+  m_Layer: 0
+  m_Name: HoldPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2152215576550021277
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4208706845614106945}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7789070823162056283}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

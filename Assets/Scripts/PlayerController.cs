@@ -346,7 +346,6 @@ public class PlayerController : MonoBehaviour
         {
             heldItem.transform.SetParent(null);
             heldItem.GetComponent<Collider>().enabled = true;
-
         }
 
         item.ResetThrowerCollision();

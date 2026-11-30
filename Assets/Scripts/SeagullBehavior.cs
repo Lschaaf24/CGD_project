@@ -1,12 +1,14 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class SeagullBehavior : MonoBehaviour
 {
     [Header("Detection")]
     [SerializeField] private float diveDistance = 2f;
     [SerializeField] private float pickupDistance = 1f;
+    [SerializeField] private Transform holdItemPoint;
 
     [Header("Flight")]
     [SerializeField] private float moveSpeed = 5f;
@@ -28,19 +30,23 @@ public class SeagullBehavior : MonoBehaviour
     [SerializeField] private float preDiveRadius = 3f;
 
     [Header("Collected Flight")]
-    [SerializeField] private float escapeSpeed = 6f;
     [SerializeField] private float escapeHeight = 3f;
     [SerializeField] private float collectedWaitTime = 2f;
     [SerializeField] private float collectedRadius = 2.5f;
-    [SerializeField] private int orbitLoops = 2;
 
     [Header("Escape")]
     [SerializeField] private float escapeDuration = 2.5f;
     [SerializeField] private float escapeDistance = 8f;
     [SerializeField] private float escapeArcHeight = 2f;
 
+    [Header("Orbit")]
+    [SerializeField] private int orbitLoops = 2;
+    [SerializeField] private Transform centerMap;
+
     private float stateTimer;
     private Vector3 orbitCenter;
+
+
     private float orbitRadius;
     private float orbitHeight;
     private float orbitDuration;
@@ -64,7 +70,6 @@ public class SeagullBehavior : MonoBehaviour
     {
         chasing,
         circling,
-
         diving,
         collected,
         escaping,
@@ -104,9 +109,12 @@ public class SeagullBehavior : MonoBehaviour
         }
 
         if (closestFish == null) return;
+            
+        orbitCenter = closestFish.transform.position;
 
         if(currentState == SeagullState.chasing && closestDistance <= diveDistance)
         {
+
             StartPreDive();
 
         }
@@ -120,20 +128,29 @@ public class SeagullBehavior : MonoBehaviour
     {
         heldFish = closestFish;
 
+        if(heldFish.transform.parent != null)
+        {
+            Transform playerTransform = heldFish.transform.parent;
+            playerTransform.position = holdItemPoint.position; 
+
+        }
         heldFish.transform.SetParent(transform);
+        heldFish.transform.position = holdItemPoint.position;
+        heldFish.GetComponent<Collider>().enabled = false;
+        
 
         currentState = SeagullState.collected;
         stateTimer = 0f;
 
         orbitRadius = collectedRadius;
 
-        Vector3 radialDirection = transform.right;
-        radialDirection.y = 0f;
-        radialDirection.Normalize();
+        //Vector3 radialDirection = transform.right;
+        //radialDirection.y = 0f;
+        //radialDirection.Normalize();
 
-        orbitCenter = transform.position - radialDirection * orbitRadius;
+        orbitCenter = centerMap.position;
 
-        orbitStartAngle = Mathf.Atan2(radialDirection.z, radialDirection.x);
+        //orbitStartAngle = Mathf.Atan2(radialDirection.z, radialDirection.x);
         orbitHeight = 0f;
         orbitDuration = collectedWaitTime;
 
@@ -177,7 +194,7 @@ public class SeagullBehavior : MonoBehaviour
                 break;
 
             case SeagullState.collected:
-
+                
                 CollectedMovement();
 
                 break;
@@ -205,7 +222,7 @@ public class SeagullBehavior : MonoBehaviour
 
         Vector3 direction = target - transform.position;
 
-        transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * 2f);
+        transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime);
 
         if (direction.sqrMagnitude > 0.001f)
         {
@@ -259,7 +276,7 @@ public class SeagullBehavior : MonoBehaviour
 
         Vector3 direction = target - transform.position;
 
-        transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * 4f);
+        transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime);
 
         if (direction.sqrMagnitude > 0.001f)
         {
@@ -287,15 +304,10 @@ public class SeagullBehavior : MonoBehaviour
         forward.Normalize();
 
         curveP3 = curveP0 + forward * escapeDistance;
-
         curveP3.y = escapeHeight;
-
         curveP1 = curveP0 + forward * (escapeDistance * 0.3f);
-
         curveP1.y += escapeArcHeight;
-
         curveP2 = curveP3 - forward * (escapeDistance * 0.3f);
-
         curveP2.y += escapeArcHeight;
     }
     private void EscapeBezierMovement()
@@ -380,11 +392,7 @@ public class SeagullBehavior : MonoBehaviour
 
     private Vector3 OrbitPoint(float angle)
     {
-        return orbitCenter + new Vector3(
-            Mathf.Cos(angle) * orbitRadius,
-            orbitHeight,
-            Mathf.Sin(angle) * orbitRadius
-        );
+        return orbitCenter + new Vector3(Mathf.Cos(angle) * orbitRadius, orbitHeight, Mathf.Sin(angle) * orbitRadius);
     }
 
     private Vector3 CalculateBezier(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
