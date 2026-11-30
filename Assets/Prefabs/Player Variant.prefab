@@ -682,6 +682,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2261078998125207099, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8502993611297524351}
+    - targetCorrespondingSourceObject: {fileID: 2261078998125207099, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1183833588151315427}
   m_SourcePrefab: {fileID: 100100000, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
 --- !u!1 &2790241037408114468 stripped
 GameObject:
@@ -711,6 +714,25 @@ CapsuleCollider:
   m_Height: 1.6057053
   m_Direction: 1
   m_Center: {x: 0.07649183, y: 0.1776352, z: 0.017548323}
+--- !u!114 &-1183833588151315427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2790241037408114468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a220629d64c2f4a48a62abcbc267e8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleMove
+  cargoLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  gravity: 9.81
+  frictionCoefficient: 0.03
+  canFall: 0
+  slidePaused: 0
 --- !u!4 &8340055309168635435 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5360917651808823092, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}

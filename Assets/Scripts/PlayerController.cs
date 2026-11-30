@@ -137,7 +137,7 @@ public class PlayerController : MonoBehaviour
             task = closestObject.GetComponent<Task>();
             item = closestObject.GetComponent<Item>();
             box = closestObject.GetComponent<ObstacleMove>();
-            if (box) 
+            if (box && box.CompareTag("CargoBox")) 
             {
                 box.PauseSlide();
             }
@@ -354,7 +354,6 @@ public class PlayerController : MonoBehaviour
         item.transform.SetParent(transform, false);
         heldItem = item;
         heldItem.GetComponent<Collider>().enabled = false;
-
 
         if (heldItem.GetItemData().GetType() == typeof(FishData))
         {
