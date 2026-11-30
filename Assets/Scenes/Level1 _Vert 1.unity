@@ -1034,6 +1034,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2748213591251636746, guid: bec7fe2338a8c174593f30421149b525, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -65.28491
+      objectReference: {fileID: 0}
     - target: {fileID: 2889367220372236597, guid: bec7fe2338a8c174593f30421149b525, type: 3}
       propertyPath: m_Color.b
       value: 0.58431375
@@ -1488,6 +1492,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 234123130759280697, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
+      propertyPath: warningSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: c8c6a755851f13b4d9478c46b2f7d804, type: 3}
     - target: {fileID: 234123130759280697, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
       propertyPath: fishPickupSound.Path
       value: event:/Fishing_start
@@ -2233,6 +2241,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 234123130759280697, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
+      propertyPath: warningSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: c8c6a755851f13b4d9478c46b2f7d804, type: 3}
     - target: {fileID: 234123130759280697, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
       propertyPath: fishPickupSound.Path
       value: event:/Fishing_start
@@ -3946,6 +3958,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 234123130759280697, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
+      propertyPath: warningSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: c8c6a755851f13b4d9478c46b2f7d804, type: 3}
+    - target: {fileID: 234123130759280697, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
       propertyPath: fishPickupSound.Path
       value: event:/Fishing_start
       objectReference: {fileID: 0}
@@ -4182,6 +4198,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 234123130759280697, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
+      propertyPath: warningSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: c8c6a755851f13b4d9478c46b2f7d804, type: 3}
     - target: {fileID: 234123130759280697, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
       propertyPath: fishPickupSound.Path
       value: event:/Fishing_start
