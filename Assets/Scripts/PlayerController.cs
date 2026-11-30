@@ -58,6 +58,8 @@ public class PlayerController : MonoBehaviour
     private bool isChargingThrow;
 
 
+    [SerializeField] private Animator animator;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -251,6 +253,21 @@ public class PlayerController : MonoBehaviour
         velocity = new Vector3(Mathf.Lerp(velocity.x, walkingDirection.x, 12f * Time.fixedDeltaTime), velocity.y , Mathf.Lerp(velocity.z, walkingDirection.z, 12f * Time.fixedDeltaTime));
 
         rb.linearVelocity = velocity;
+
+        
+        // updates the animator speed using horizontal movement 
+        if (animator != null)
+        {
+            float horizontalSpeed = new Vector3(velocity.x, 0.0f, velocity.z).magnitude;
+            animator.SetFloat("Speed", horizontalSpeed);
+        }
+
+        // Rotate the player to face the movement direction
+        if (moveDirection.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(moveDirection, Vector3.up);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 15f * Time.fixedDeltaTime);
+        }
 
     }
 
