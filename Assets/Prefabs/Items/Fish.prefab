@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2214030823641906037}
   - component: {fileID: 6832014398681273113}
   - component: {fileID: 1590347766885291022}
+  - component: {fileID: 3199275137099795650}
   m_Layer: 6
   m_Name: Fish
   m_TagString: Untagged
@@ -108,6 +109,26 @@ MonoBehaviour:
   minSpeedMult: 0.5
   maxSpeedMult: 1
   itemType: {fileID: 11400000, guid: 5a8a4355d17994048ad5ac6dd90682d9, type: 2}
+  weight: 0
+--- !u!114 &3199275137099795650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7405823279860287245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a220629d64c2f4a48a62abcbc267e8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleMove
+  cargoLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  gravity: 9.81
+  frictionCoefficient: 0.03
+  canFall: 0
+  slidePaused: 0
 --- !u!1001 &8592676780188712390
 PrefabInstance:
   m_ObjectHideFlags: 0

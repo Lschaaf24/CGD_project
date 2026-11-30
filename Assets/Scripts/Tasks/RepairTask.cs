@@ -57,13 +57,17 @@ public class RepairTask: Task
 
     public void OnTriggerEnter(Collider collision)
     {
+        Debug.Log("PLAYER SLIP");
         PlayerController player = collision.gameObject.GetComponent<PlayerController>();
         if (player != null)
         {
             //if(player.GetHeldItem())
             BucketItem bucket = player.GetHeldItem()?.GetComponent<BucketItem>();
-            if (bucket != null && !bucket.GetIsFull()) return; 
-            
+            if (bucket != null && !bucket.GetIsFull()) return;
+
+
+            player.slip();
+
             player.stunPlayer();
             
         }
