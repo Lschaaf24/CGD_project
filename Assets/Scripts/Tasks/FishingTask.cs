@@ -1,11 +1,5 @@
-using System;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
-using FMODUnity;
-using System.Collections;
-
 
 public class FishingTask: Task
 {
@@ -58,7 +52,7 @@ public class FishingTask: Task
         if (!reeling) return;
 
         float inputsPerSecond = inputCount / (Time.time - startTime);
-        Debug.Log(inputsPerSecond);
+        //Debug.Log(inputsPerSecond);
         float lossValue = lossRate * Mathf.Lerp(2f, 0.8f, inputsPerSecond / 6) * playersRequired * Time.deltaTime; //The faster the player presses, the easier it is to reel
         if (reelPercentage >= lossValue) 
         {

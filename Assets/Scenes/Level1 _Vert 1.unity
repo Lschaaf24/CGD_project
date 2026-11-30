@@ -127,9 +127,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1790787934690122366, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2059383650284644125, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2708625831541512146, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2848112805059913183, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3100555217482862555, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3826632818365447264, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
       propertyPath: m_Name
       value: Seagull
+      objectReference: {fileID: 0}
+    - target: {fileID: 4262513945755816540, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5621741479156219128, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5702509049886685933, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6149356219427679300, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
       propertyPath: m_UseGravity
