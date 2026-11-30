@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.DualShock;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
@@ -18,6 +19,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float slideCooldown = 0.5f;
     [SerializeField] private float slipForce = 1f;
     [SerializeField] private float stunDuration = 2f;
+    [SerializeField] private float maxSlopePenalty = 0.5f;
+    [SerializeField] private float maxTipAngle = 45f;
 
     [Header("Item Interaction")]
     [SerializeField] private LayerMask interactionLayers;
@@ -32,6 +35,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private ScreenSpaceIcon playstationInputIcon;
     [SerializeField] private ScreenSpaceIcon xboxInputIcon;
     [SerializeField] private GameObject weightDisplay;
+
     
     private ScreenSpaceIcon inputIcon;
     private ThrowIndication throwIndication;
@@ -250,7 +254,7 @@ public class PlayerController : MonoBehaviour
 
         velocity = new Vector3(Mathf.Lerp(velocity.x, walkingDirection.x, 12f * Time.fixedDeltaTime), velocity.y , Mathf.Lerp(velocity.z, walkingDirection.z, 12f * Time.fixedDeltaTime));
 
-        rb.linearVelocity = velocity;
+        rb.linearVelocity = velocity + CalculateMovementWeighting(moveDirection);
 
     }
 
@@ -448,5 +452,24 @@ public class PlayerController : MonoBehaviour
 
             inputIcon = xboxInputIcon;
         
+    }
+
+    //Takes in a direction vector and calculates how it sould scale depending on the tip of the boat e.g if player moves against the tipped direction they will move slower
+    private Vector3 CalculateMovementWeighting(Vector3 moveDirection) 
+    {
+        //Angle of tip
+        float angle = Camera.main.transform.eulerAngles.z;
+        if (angle > 180f) angle -= 360f;
+        if (angle < 3.0f) return Vector3.zero;
+         
+        float tiltSeverity = Mathf.Clamp01(Mathf.Abs(angle) / maxTipAngle);
+        float downhillX = Mathf.Sign(angle);
+        Vector3 downhillDir = new Vector3(downhillX, 0f, 0f);
+
+        float alignment = Vector3.Dot(moveDirection.normalized, downhillDir);
+
+        float slopeEffect = tiltSeverity * maxSlopePenalty ;
+
+        return  tiltSeverity * downhillDir * 2;
     }
 }
