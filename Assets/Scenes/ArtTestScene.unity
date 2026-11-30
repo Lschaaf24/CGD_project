@@ -284,7 +284,7 @@ PrefabInstance:
     - target: {fileID: 3025385611965106639, guid: 0eb116fb083f0c2418d0f1593695cd52, type: 3}
       propertyPath: playerPrefab
       value: 
-      objectReference: {fileID: 8458267887800721401, guid: 1d878647a65fb8e43b0e1defc28adcdf, type: 3}
+      objectReference: {fileID: 2790241037408114468, guid: 32d9e79da54d4784caafbaabad27b0ec, type: 3}
     - target: {fileID: 3025385611965106639, guid: 0eb116fb083f0c2418d0f1593695cd52, type: 3}
       propertyPath: hatColors.Array.data[0].b
       value: 0.8301887
