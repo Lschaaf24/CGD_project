@@ -45,8 +45,6 @@ public class SeagullBehavior : MonoBehaviour
 
     private float stateTimer;
     private Vector3 orbitCenter;
-
-
     private float orbitRadius;
     private float orbitHeight;
     private float orbitDuration;
