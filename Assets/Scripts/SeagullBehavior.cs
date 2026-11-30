@@ -88,6 +88,13 @@ public class SeagullBehavior : MonoBehaviour
 
 
         SeagullMovement();
+        if (heldFish != null && heldFish.transform.parent != null)
+        {
+            Transform playerTransform = heldFish.transform.parent;
+            playerTransform.GetComponent<PlayerController>().enabled = false;
+            playerTransform.position = holdItemPoint.position;
+        }
+
 
     }
 
@@ -122,18 +129,20 @@ public class SeagullBehavior : MonoBehaviour
         {
             CollectFish();
         }
+
+
     }
 
     private void CollectFish()
     {
         heldFish = closestFish;
 
-        if(heldFish.transform.parent != null)
-        {
-            Transform playerTransform = heldFish.transform.parent;
-            playerTransform.position = holdItemPoint.position; 
+        //if(heldFish.transform.parent != null)
+        //{
+        //    Transform playerTransform = heldFish.transform.parent;
+        //    playerTransform.position = holdItemPoint.position; 
+        //}
 
-        }
         heldFish.transform.SetParent(transform);
         heldFish.transform.position = holdItemPoint.position;
         heldFish.GetComponent<Collider>().enabled = false;
