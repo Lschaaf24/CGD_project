@@ -23,7 +23,7 @@ public class DeathBox : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") || other.TryGetComponent<BucketItem>(out _))
+        if (other.TryGetComponent<BucketItem>(out _))
         {
             StartCoroutine(RespawnObject(other.transform));
             return;
@@ -32,17 +32,30 @@ public class DeathBox : MonoBehaviour
         if (other.TryGetComponent(out Item item) && item.GetItemData() is FishData)
         {
             OnFishEntered?.Invoke(item);
+            Destroy(other.gameObject);
+            return;
         }
 
         if (other.CompareTag("CargoBox"))
         {
             OnCargoEntered?.Invoke();
+            Destroy(other.gameObject);
+            return;
+        }
+
+        if (other.CompareTag("Player"))
+        {
+
+            other.transform.position = other.GetComponent<PlayerController>().GetSpawnPoint().position;
+            return;
         }
 
         Destroy(other.gameObject);
+
+
     }
 
-    
+
 
     private IEnumerator RespawnObject(Transform go)
     {
@@ -53,7 +66,7 @@ public class DeathBox : MonoBehaviour
         {
             go.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         }
-
+        go.GetComponent<ObstacleMove>()?.ResetSlide();
 
         yield return null;
 

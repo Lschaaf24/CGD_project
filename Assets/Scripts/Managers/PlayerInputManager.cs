@@ -27,6 +27,7 @@ public class PlayerInputManager : MonoBehaviour
                 
 
                 player.transform.position = spawnPoints[spawn].position;
+                player.GetComponent<PlayerController>().SetSpawnPoint(spawnPoints[spawn]);
                 player.SwitchCurrentActionMap("Player");
                 joinedGamePads.Add(gamepad);
                 spawn++;
@@ -55,4 +56,5 @@ public class PlayerInputManager : MonoBehaviour
         player.GetHatRenderer().SetPropertyBlock(propertyBlock);
         
     }
+
 }

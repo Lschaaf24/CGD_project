@@ -141,6 +141,11 @@ public class ObstacleMove : MonoBehaviour
         HandleCollision(collision);
     }
 
+    private void OnCollisionExit(Collision collision)
+    {
+        slidePaused = false;
+    }
+
 
     public void PauseSlide() 
     {

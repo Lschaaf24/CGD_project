@@ -57,6 +57,8 @@ public class PlayerController : MonoBehaviour
 
     private bool isChargingThrow;
 
+    private Transform spawnpoint;
+
 
     private void Awake()
     {
@@ -449,4 +451,15 @@ public class PlayerController : MonoBehaviour
             inputIcon = xboxInputIcon;
         
     }
+
+    public void SetSpawnPoint(Transform transform)
+    {
+        spawnpoint = transform;
+    }
+
+    public Transform GetSpawnPoint()
+    {
+        return spawnpoint;
+    }
+
 }

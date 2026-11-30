@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 460483569504914617}
   - component: {fileID: 8153741460924112366}
   m_Layer: 6
-  m_Name: SlidingBox
+  m_Name: SlidingBox-Cube
   m_TagString: CargoBox
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -88,7 +88,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3b5cc91c3bf8cf74391252247f52fb59, type: 2}
+  - {fileID: -876546973899608171, guid: ad23ed5634766f542b846595fc38edea, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
