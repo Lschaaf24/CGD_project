@@ -654,11 +654,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_Spacing
-      value: 22.12
+      value: 18.82
       objectReference: {fileID: 0}
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_Padding.m_Top
-      value: 31
+      value: -318
       objectReference: {fileID: 0}
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_ChildAlignment
@@ -666,7 +666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_Padding.m_Left
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_ChildScaleWidth

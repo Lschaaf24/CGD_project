@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -4, y: 48.554}
+  m_AnchoredPosition: {x: 0, y: 12.9}
   m_SizeDelta: {x: 318.3, y: 41.58185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &328786203180720683
@@ -171,7 +171,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -4, y: -18.735}
+  m_AnchoredPosition: {x: 0.00048828125, y: -14.199999}
   m_SizeDelta: {x: 318.3, y: 58.41808}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5720747197791914668
@@ -286,6 +286,7 @@ GameObject:
   - component: {fileID: 9148806398674628779}
   - component: {fileID: 5069947341119231595}
   - component: {fileID: -3488977257154550331}
+  - component: {fileID: 1873290878969596527}
   m_Layer: 5
   m_Name: Quota UI
   m_TagString: Untagged
@@ -314,7 +315,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 246.19995, y: 144.23999}
+  m_SizeDelta: {x: 258.2262, y: 60.2123}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &9148806398674628779
 CanvasRenderer:
@@ -369,6 +370,18 @@ MonoBehaviour:
   TitleText: {fileID: 9064359311273684841}
   ProgressText: {fileID: 2961623600203808830}
   TimeLeftText: {fileID: 809133189984240669}
+--- !u!225 &1873290878969596527
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6886703218890528194}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &7155893121365313109
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,8 +416,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 50.830795, y: 58.86043}
+  m_AnchoredPosition: {x: 0.00048828125, y: 0.00018310547}
+  m_SizeDelta: {x: 56.914, y: 24.76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &520660470534961644
 CanvasRenderer:
