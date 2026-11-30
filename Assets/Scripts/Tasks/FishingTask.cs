@@ -30,6 +30,18 @@ public class FishingTask: Task
 
     private float opportunityElapsed = 0f;
 
+    [Header("Fishing urgency warning")]
+    [SerializeField, Min(0f)] private float warningDuration = 3f;
+    [SerializeField] private Sprite warningSprite;
+    [SerializeField, Min(0f)] private float shakeAngle = 8f;
+    [SerializeField, Min(0f)] private float shakeFrequency = 6f;
+
+    private Image readyIconImage;
+    private Sprite normalReadySprite;
+    private Quaternion normalReadyRotation;
+    private bool warningActive;
+
+
     float difference = 0;
 
     float lastInputTime = 0;
@@ -198,7 +210,73 @@ public class FishingTask: Task
         handle.transform.localScale = Vector3.one * Mathf.Clamp(handle.transform.localScale.x, 2, 3);
     }
 
-    
+    private void LateUpdate()
+        {
+            if (readyIcon == null)
+            return;
 
+            if (readyIconImage == null)
+            {
+                readyIconImage = readyIcon.GetComponent<Image>();
+
+                if (readyIconImage == null)
+                return;
+
+                normalReadySprite = readyIconImage.sprite;
+                normalReadyRotation = readyIcon.transform.localRotation;
+            }
+
+            float timeRemaining = opportunityDuration - opportunityElapsed;
+
+            bool shouldWarn = 
+            taskReady &&
+            !reeling &&
+            engagedPlayers.Count == 0 &&
+            readyIcon.activeInHierarchy &&
+            timeRemaining > 0f &&
+            timeRemaining <= warningDuration;
+
+             if (!shouldWarn)
+            {
+                ResetFishingWarning();
+                return;
+            }
+
+            if (!warningActive)
+            {
+                warningActive = true;
+
+                if (warningSprite != null)
+                    readyIconImage.sprite = warningSprite;
+            }
+
+            // Rotate slightly from side to side.
+            // ScreenSpaceIcon continues handling the position.
+            float angle = Mathf.Sin(opportunityElapsed * shakeFrequency * 2f * Mathf.PI ) * shakeAngle;
+
+            readyIcon.transform.localRotation =
+                normalReadyRotation * Quaternion.Euler(0f, 0f, angle);
+
+         }
+
+    private void ResetFishingWarning()
+    {
+        if (!warningActive)
+            return;
+
+        if (readyIconImage != null)
+            readyIconImage.sprite = normalReadySprite;
+
+        if (readyIcon != null)
+            readyIcon.transform.localRotation = normalReadyRotation;
+        
+        warningActive = false;
+
+    }
+
+    private void OnDisable()
+    {   
+        ResetFishingWarning();
+    }
 
 }

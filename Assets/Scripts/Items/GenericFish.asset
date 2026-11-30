@@ -18,3 +18,5 @@ MonoBehaviour:
   minWeight: 1
   maxWeight: 12
   isFish: 1
+  minimunScale: 0.75
+  maximumScale: 3
