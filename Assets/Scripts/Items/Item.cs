@@ -31,6 +31,12 @@ public class Item : MonoBehaviour
 
      
         weight = itemType.GenerateWeight();
+
+        if (itemType is FishData FishData)
+        {
+            float sizeMultiplier = FishData.GetScaleForWeight(weight);
+            transform.localScale *= sizeMultiplier;
+        }
     }
 
     protected virtual void Update()
