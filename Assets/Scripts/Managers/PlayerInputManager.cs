@@ -12,7 +12,7 @@ public class PlayerInputManager : MonoBehaviour
     private HashSet<Gamepad> joinedGamePads = new HashSet<Gamepad>();
 
     [SerializeField] List<Color> hatColors;
-
+    bool joinedGame = false;
     
     
     int playerCount = 0;
@@ -20,43 +20,79 @@ public class PlayerInputManager : MonoBehaviour
 
     void Update()
     {
+        //foreach (var gamepad in Gamepad.all)
+        //{
+        //    if (gamepad.buttonSouth.wasPressedThisFrame && spawn < spawnPoints.Count && !joinedGamePads.Contains(gamepad))
+        //    {
+
+        //        var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Gamepad", pairWithDevice: gamepad);       
+        //        AssignHatColour(player.GetComponent<PlayerController>());
+        //        player.transform.position = spawnPoints[spawn].position;
+        //        player.SwitchCurrentActionMap("Player");
+        //        joinedGamePads.Add(gamepad);
+
+        //        spawn++;
+
+        //        player.GetComponent<PlayerController>().AssignControllerType(gamepad);
+
+        //    }
+        //}
         foreach (var gamepad in Gamepad.all)
         {
-            if (gamepad.buttonSouth.wasPressedThisFrame && spawn < spawnPoints.Count && !joinedGamePads.Contains(gamepad))
+            if (gamepad.buttonSouth.wasPressedThisFrame && !joinedGame)
             {
-               
-                var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Gamepad", pairWithDevice: gamepad);       
-                AssignHatColour(player.GetComponent<PlayerController>());
-                player.transform.position = spawnPoints[spawn].position;
-                player.SwitchCurrentActionMap("Player");
-                joinedGamePads.Add(gamepad);
-
-                spawn++;
-
-                player.GetComponent<PlayerController>().AssignControllerType(gamepad);
-
+                SpawnPlayers();
+                joinedGame = true;  
             }
+
         }
     }
 
 
-    private void AssignHatColour(PlayerController player) 
+    private void AssignHatColour(PlayerController player, int playerNumber )
     {
         if (!player.GetHatRenderer()) return;
 
+        MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
 
-            MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
-        if (playerCount < hatColors.Count)
-        {
-            propertyBlock.SetColor("_BaseColor", hatColors[playerCount]);
-            playerCount++;
-        }
-        else
-        {
-            propertyBlock.SetColor("_BaseColor", UnityEngine.Random.ColorHSV());
-        }
-      
+        propertyBlock.SetColor("_BaseColor", PlayerManager.joinedPlayers[playerNumber].colourPlayer);
+
         player.GetHatRenderer().SetPropertyBlock(propertyBlock);
-        
+        playerCount++;
+
+        //    MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
+        //if (playerCount < hatColors.Count)
+        //{
+        //    propertyBlock.SetColor("_BaseColor", hatColors[playerCount]);
+        //    playerCount++;
+        //}
+        //else
+        //{
+        //    propertyBlock.SetColor("_BaseColor", UnityEngine.Random.ColorHSV());
+        //}
+        //player.GetHatRenderer().SetPropertyBlock(propertyBlock);
+
     }
+
+    private void SpawnPlayers()
+    {
+        foreach (PlayerInfo playerinfo in PlayerManager.joinedPlayers)
+        {
+            var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Gamepad", pairWithDevice: playerinfo.gamepad);
+            
+            AssignHatColour(player.GetComponent<PlayerController>(), playerinfo.playerNum);
+            
+            player.transform.position = spawnPoints[playerinfo.playerNum].position;
+            
+            player.SwitchCurrentActionMap("Player");
+            
+            joinedGamePads.Add(playerinfo.gamepad);
+
+            player.GetComponent<PlayerController>().AssignControllerType(playerinfo.gamepad);
+
+
+        }
+    }
+
+
 }

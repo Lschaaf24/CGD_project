@@ -37,10 +37,6 @@ public class MenuInputManager : MonoBehaviour
               
                 playerNumber++;
 
-          
-
-
-
             }
         }
     }
@@ -50,23 +46,23 @@ public class MenuInputManager : MonoBehaviour
 
 
 
-    private void AssignHatColour(PlayerController player) 
-    {
-        if (!player.GetHatRenderer()) return;
+//    private void AssignHatColour(PlayerController player) 
+//    {
+//        if (!player.GetHatRenderer()) return;
 
 
-            MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
-        if (playerCount < hatColors.Count)
-        {
-            propertyBlock.SetColor("_BaseColor", hatColors[playerCount]);
-            playerCount++;
-        }
-        else
-        {
-            propertyBlock.SetColor("_BaseColor", UnityEngine.Random.ColorHSV());
-        }
+//            MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
+//        if (playerCount < hatColors.Count)
+//        {
+//            propertyBlock.SetColor("_BaseColor", hatColors[playerCount]);
+//            playerCount++;
+//        }
+//        else
+//        {
+//            propertyBlock.SetColor("_BaseColor", UnityEngine.Random.ColorHSV());
+//        }
       
-        player.GetHatRenderer().SetPropertyBlock(propertyBlock);
+//        player.GetHatRenderer().SetPropertyBlock(propertyBlock);
         
-    }
-}
+//    }
+  }

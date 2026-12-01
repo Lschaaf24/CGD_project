@@ -2,6 +2,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public class PlayerSelection : MonoBehaviour
 {
@@ -9,29 +10,39 @@ public class PlayerSelection : MonoBehaviour
 
     //Serialized Feilds for Objects and Images
     [SerializeField] private GameObject playerModel;
+    [SerializeField] private GameObject textJoin;
+
+    [SerializeField] private string NextLevel;
+    //Placeholder
+
+    //=-=-=-=-=-==-=-=-=-=-=-=-=-=-=-=-=-=-
     [SerializeField] private Image fishLeft;
     [SerializeField] private Image fishRight;
-    [SerializeField] private GameObject textJoin;
     [SerializeField] private Image selectedColour;
+    //=-=-=-=-=-==-=-=-=-=-=-=-=-=-=-=-=-=-
     [SerializeField] public int playerNumber;
-
+    //=-=-=-=-=-==-=-=-=-=-=-=-=-=-=-=-=-=-
     //If you change "coloursArray" Name Go into the prefab "Join" and re add the colours you want
     [SerializeField] private Color[] coloursArray;
-    
     private Color chosenColour;
     int colourNumber = 0;
 
+    PlayerManager playerManager; 
+
     void Start()
     {
-        ChangeColour(playerNumber);
+        playerManager = FindFirstObjectByType<PlayerManager>();
+        print(playerManager.gameObject);
+
+       
     }
 
     public void AssignPlayerController(Gamepad gamepad)
     {
         assignedGamepad = gamepad;
-        
+
         //Sets The join Text Inactive and then Sets all player choosening Icons and model to Active
-               
+
         textJoin.SetActive(false);
         fishLeft.gameObject.SetActive(true);
         fishRight.gameObject.SetActive(true);
@@ -39,6 +50,12 @@ public class PlayerSelection : MonoBehaviour
         selectedColour.gameObject.SetActive(true);
         selectedColour.color = chosenColour;
 
+        PlayerManager.joinedPlayers.Add(new PlayerInfo());
+
+        PlayerManager.joinedPlayers[playerNumber].playerNum = playerNumber;
+        PlayerManager.joinedPlayers[playerNumber].colourPlayer = chosenColour;
+        PlayerManager.joinedPlayers[playerNumber].gamepad = gamepad;
+        ChangeColour(playerNumber);
     }
 
     private void ChangeColour(int inColour)
@@ -57,19 +74,25 @@ public class PlayerSelection : MonoBehaviour
         if (inColour == 0)
         {
             fishLeft.color = coloursArray[coloursArray.Length - 1];
-        }   //Checks if the Colour is = to zero (the first colour) then sets the colour to the last colour in the array
-            //this is to stop the array going out of bounds
+        }   
+        //Checks if the Colour is = to zero (the first colour) then sets the colour to the last colour in the array
+        //this is to stop the array going out of bounds
 
         else
         {
             fishLeft.color = coloursArray[inColour - 1];
-        }   //else move up one in the array
+        }   
+        //else move up one in the array
 
         if (inColour == coloursArray.Length - 1)
         {
             fishRight.color = coloursArray[0];
-        }   //Checks if the Colour is = to the last colour in the array then sets the colour to the first colour in the array
-            //this is to stop the array going out of bounds
+        }
+
+        //Checks if the Colour is = to the last colour in the array then sets the colour to the first colour in the array
+
+        //this is to stop the array going out of bounds
+        else
         {
             fishRight.color = coloursArray[inColour + 1];
         }   //else move up one in the array
@@ -78,10 +101,17 @@ public class PlayerSelection : MonoBehaviour
         colourNumber = inColour;
         chosenColour = coloursArray[colourNumber];
         selectedColour.color = chosenColour;
+        
+        
+        
+        PlayerManager.joinedPlayers[playerNumber].colourPlayer = chosenColour;
+
+
+
 
     }
-    
-    
+
+
     // Update is called once per frame
     void Update()
     {
@@ -93,7 +123,20 @@ public class PlayerSelection : MonoBehaviour
                 {
                     print("Left on " + gamepad.name);
                     ChangeColour(colourNumber - 1);
+
                     //If the player Presses Left it runs the changeColour Function and then removes one from the colour number 
+                }
+
+
+
+
+
+                if (gamepad.aButton.wasPressedThisFrame && playerNumber == 0)
+                {
+                    
+                    SceneManager.LoadScene(NextLevel);
+
+
                 }
 
 
@@ -110,5 +153,11 @@ public class PlayerSelection : MonoBehaviour
     
     
     }
+
+
+
+
+
+
 
 }
