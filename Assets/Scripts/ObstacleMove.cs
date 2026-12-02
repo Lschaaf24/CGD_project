@@ -5,10 +5,6 @@ using UnityEngine;
 
 public class ObstacleMove : MonoBehaviour
 {
-
-    [SerializeField] private Transform startTrans;
-    [SerializeField] private Transform endTrans;
-
     [SerializeField] private LayerMask cargoLayer;
 
 
@@ -21,9 +17,9 @@ public class ObstacleMove : MonoBehaviour
     float angle = 0.0f;
 
     [Range(0, 10)]
-    [SerializeField] float gravity = 0.0f;
+    [SerializeField] float gravity = 9.81f;
 
-    [SerializeField] float frictionCoefficient;
+    [SerializeField] float frictionCoefficient = 0.03f;
 
     float currentSpeed = 0.0f;
 
@@ -36,12 +32,12 @@ public class ObstacleMove : MonoBehaviour
 
     void Start()
     {
-        direction = (endTrans.position - startTrans.position).normalized;
+        direction = Vector3.right;
+       // direction = (endTrans.position - startTrans.position).normalized;
     }
 
     void Update()
     {
-        //Debug.Log(currentSpeed);
         float rawAngle = Camera.main.transform.eulerAngles.z;
         if (rawAngle > 180f) rawAngle -= 360f;
         angle = rawAngle;
@@ -67,7 +63,6 @@ public class ObstacleMove : MonoBehaviour
             {
                 currentSpeed = 0f;
                 netAcceleration = 0f;
-                Debug.Log("FRICTION LOCK");
             }
         }
 
@@ -85,12 +80,10 @@ public class ObstacleMove : MonoBehaviour
         }
 
         currentSpeed += netAcceleration * Time.deltaTime;
-        transform.position += direction * currentSpeed  * Time.deltaTime;
 
-        if (!canFall) 
-        {
-            ClampToPath();
-        }
+   
+        transform.position += direction * currentSpeed  * Time.deltaTime;
+        
 
     }
 
@@ -147,24 +140,6 @@ public class ObstacleMove : MonoBehaviour
     {
         HandleCollision(collision);
     }
-    private void ClampToPath()
-    {
-        Vector3 path = endTrans.position - startTrans.position;
-        float maxDistance = path.magnitude;
-
-        float progress = Vector3.Dot(transform.position - startTrans.position, path.normalized);
-
-        if(currentSpeed < 0f && progress <= 0f) 
-        {
-            transform.position = startTrans.position;
-            currentSpeed = 0f;
-        }
-        else if( currentSpeed > 0f && progress >= maxDistance) 
-        {
-            transform.position = endTrans.position;
-            currentSpeed = 0f;
-        }
-    }
 
 
     public void PauseSlide() 
@@ -183,6 +158,13 @@ public class ObstacleMove : MonoBehaviour
         return;
     }
 
+    public void ResetSlide() 
+    {
+        netAcceleration = 0;
+        currentSpeed = 0;
+    }
+
+    public bool IsPaused() { return slidePaused; }
 
     IEnumerator LerpSquash(GameObject player) 
     {

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: d50df57ca0b6de34c8af19e98afa4c91
+guid: 5ac10316e08e08f44aea0d4c6a3e55db
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -21,7 +21,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0

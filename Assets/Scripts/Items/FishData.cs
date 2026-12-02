@@ -10,8 +10,7 @@ public class FishData : ItemData
 
     override public int GenerateWeight()
     {
-        itemWeight = Random.Range(minWeight, maxWeight);
-        return itemWeight;
+        return Random.Range(minWeight, maxWeight);
     }
 
     public override int GetWeight()
