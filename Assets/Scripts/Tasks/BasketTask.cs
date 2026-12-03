@@ -55,13 +55,18 @@ public class BasketTask : MonoBehaviour
             {
                 basketParticle.Play();
                 basketParticle_2.Play();
+              //  SoundManager.PlaySound(SoundType.Basket, 0,0);
+                SoundManager.PlaySound(SoundType.Basket);
+
             }
-            SoundManager.PlaySound(SoundType.Basket);
+            SoundManager.PlaySound(SoundType.Basket, 1f, 2);
+
             SpawnScoreText(item.GetWeight(),matchesQuota);
         }
         else
         {
             Debug.Log("No");
+    
         }
     }
 

@@ -72,7 +72,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-1301430074681425824
+--- !u!114 &-229997076688157828
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -82,9 +82,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/FishPickUp2
+  m_Name: event:/StuckInWater
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/FishPickUp2
+  Path: event:/StuckInWater
   Guid:
     Data1: -880920696
     Data2: 1194960423
@@ -119,15 +119,20 @@ MonoBehaviour:
   - {fileID: 654201481465705074}
   - {fileID: -6833625501693174253}
   - {fileID: 8548362856367875428}
-  - {fileID: -1301430074681425824}
   - {fileID: 3566127950070664200}
+  - {fileID: 2175405234500202576}
+  - {fileID: -229997076688157828}
   EditorParameters: []
   MasterBanks:
   - {fileID: -4845853459189022062}
   StringsBanks:
   - {fileID: 7530224467276975905}
   cacheVersion: 131861
+<<<<<<< Updated upstream
   cacheTime: 639318510987127899
+=======
+  cacheTime: 639317243607967422
+>>>>>>> Stashed changes
   SerializableEventsDict:
   - key: event:/FishPickUp
     index: 0
@@ -135,10 +140,12 @@ MonoBehaviour:
     index: 1
   - key: event:/FishingStart
     index: 2
-  - key: event:/FishPickUp2
-    index: 3
   - key: event:/Bucket
+    index: 3
+  - key: event:/WeightError
     index: 4
+  - key: event:/StuckInWater
+    index: 5
 --- !u!114 &654201481465705074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157,6 +164,33 @@ MonoBehaviour:
     Data2: 1280443585
     Data3: -1244343161
     Data4: -2045559063
+  Banks:
+  - {fileID: 3819359579038313780}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2175405234500202576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/WeightError
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/WeightError
+  Guid:
+    Data1: 1405802620
+    Data2: 1288123158
+    Data3: -1036901468
+    Data4: -1175611836
   Banks:
   - {fileID: 3819359579038313780}
   IsStream: 0
@@ -228,7 +262,11 @@ MonoBehaviour:
   Path: FMOD_Integration/Desktop/FMODSound.bank
   Name: FMODSound
   StudioPath: bank:/FMODSound
+<<<<<<< Updated upstream
   lastModified: 639318510987116600
+=======
+  lastModified: 639317243607700245
+>>>>>>> Stashed changes
   FileSizes: []
   Exists: 1
 --- !u!114 &5008857989160110035
@@ -282,10 +320,14 @@ MonoBehaviour:
   Path: FMOD_Integration/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
+<<<<<<< Updated upstream
   lastModified: 639318510987127899
+=======
+  lastModified: 639317243607967422
+>>>>>>> Stashed changes
   FileSizes:
   - Name: 
-    Value: 1014
+    Value: 1056
   Exists: 1
 --- !u!114 &8548362856367875428
 MonoBehaviour:

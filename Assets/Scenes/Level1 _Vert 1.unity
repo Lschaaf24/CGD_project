@@ -946,6 +946,12 @@ MonoBehaviour:
         Data3: 1716656284
         Data4: -481742746
       Path: event:/Basket
+    - Guid:
+        Data1: 1405802620
+        Data2: 1288123158
+        Data3: -1036901468
+        Data4: -1175611836
+      Path: event:/WeightError
   - name: 
     sounds:
     - Guid:
@@ -961,7 +967,7 @@ MonoBehaviour:
         Data2: 1194960423
         Data3: -1393920598
         Data4: 1482736286
-      Path: event:/FishPickUp2
+      Path: event:/StuckInWater
 --- !u!4 &487579719
 Transform:
   m_ObjectHideFlags: 0

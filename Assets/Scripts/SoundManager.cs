@@ -43,6 +43,7 @@ public class SoundManager : MonoBehaviour
     }
 
 
+<<<<<<< Updated upstream
    
 
     public static void PlaySound(SoundType sound, float volume = 1, int index = 0)
@@ -50,6 +51,13 @@ public class SoundManager : MonoBehaviour
        // int index = (int)sound;
        int typeIndex = (int)sound;
 
+=======
+    public static void PlaySound(SoundType sound, float volume = 1, int index = 0)
+    {
+       // int index = (int)sound;
+       int typeIndex = (int)sound;
+
+>>>>>>> Stashed changes
         EventReference[] events = instance.soundlist[typeIndex].sounds;
         index = Mathf.Clamp(index, 0, events.Length - 1);
 
@@ -62,7 +70,11 @@ public class SoundManager : MonoBehaviour
         inst.setVolume(Mathf.Clamp01(volume));
         inst.start();
         inst.release();
+<<<<<<< Updated upstream
      
+=======
+      //  RuntimeManager.PlayOneShot(events[index]);
+>>>>>>> Stashed changes
     }
     //public static void PlaySound(SoundType sound, int soundIndex = 0)
     //{
