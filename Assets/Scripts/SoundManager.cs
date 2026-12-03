@@ -11,7 +11,11 @@ public enum SoundType
      Splash,
 }
 
-
+public struct SoundList
+{
+    [HideInInspector] public string name;
+    public EventReference[] sounds;
+}
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager instance;
@@ -38,22 +42,47 @@ public class SoundManager : MonoBehaviour
         instance = this;
     }
 
-    [Serializable]
-    public struct SoundList
-    {
-        [HideInInspector] public string name;
-        public EventReference[] sounds;
-    }
 
-    public static void PlaySound(SoundType sound, float volume = 1)
-    {
-        int index = (int)sound;
+   
 
-        EventReference[] events = instance.soundlist[index].sounds;
+    public static void PlaySound(SoundType sound, float volume = 1, int index = 0)
+    {
+       // int index = (int)sound;
+       int typeIndex = (int)sound;
+
+        EventReference[] events = instance.soundlist[typeIndex].sounds;
+        index = Mathf.Clamp(index, 0, events.Length - 1);
+
+        if (events[index].IsNull) { return; }
 
         if (events.Length == 0)
             return;
 
-        RuntimeManager.PlayOneShot(events[0]);
+        FMOD.Studio.EventInstance inst = RuntimeManager.CreateInstance(events[index]);
+        inst.setVolume(Mathf.Clamp01(volume));
+        inst.start();
+        inst.release();
+     
     }
+    //public static void PlaySound(SoundType sound, int soundIndex = 0)
+    //{
+    //    //int index = (int)sound;
+    //    var event = instance.soundList [(int)sound].sounds;
+    //if(event == null || event.length == 0){ return; }
+    //if(soundIndex<0 || soundIndex >= event.length){ return; }
+
+    //RuntimeManager.PlayOneShot(event[soundIndex]);
+
+    //}
+    //public static void PlaySound(SoundType sound, float volume = 1)
+    //{
+    //    int index = (int)sound;
+
+    //    EventReference[] events = instance.soundlist[index].sounds;
+
+    //    if (events.Length == 0)
+    //        return;
+
+    //    RuntimeManager.PlayOneShot(events[0]);
+    //}
 }
