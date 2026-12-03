@@ -24,7 +24,7 @@ public class QuotaManager : MonoBehaviour
 
     [Header("CargoBox")]
     [SerializeField] private CargoBox boxPrefab;
-    [SerializeField] private Transform boxSpawnPoint;
+    [SerializeField] private Transform boxSpawnPoint; //STILL NEEDS TO RANDOMLY GENERATED OR HARDCODED
 
     [Header("Quota Settings")]
     [SerializeField] private List<QuotaDataSO> availableQuotas;
@@ -133,11 +133,21 @@ public class QuotaManager : MonoBehaviour
         quota.OnCompleted -= HandleCompleted;
         quota.OnFailed -= HandleFailed;
         quota.OnSDGPassed -= HandleSDGPass;
+
+        if (boxes.TryGetValue(quota, out var box))
+        {
+            boxes.Remove(quota);
+            if (box != null)
+            {
+                box.OnFishDeposited -= HandleFishDeposited;
+                Destroy(box.gameObject);
+            }
+        }
         activeQuotas.Remove(quota);
         OnQuotaRemoved?.Invoke(quota); //called into quota UI to remove itself
         Destroy(quota.gameObject);
     }
-    public bool MatchesActiveQuotas(Item item) // needs to be rewritten for each box for scoring
+    public bool MatchesActiveQuotas(Item item) // checks all quotas to see if the item fish can be accepted
     {
         foreach(var quota in activeQuotas.ToArray())
         {
@@ -188,9 +198,17 @@ public class QuotaManager : MonoBehaviour
 
     }
 
-    private void HandleFishDeposited(CargoBox box, Item fish, bool accepted)
+    private void HandleFishDeposited(CargoBox box,Item fish)
     {
-        if(!accepted) OnQuotaSDGFailed?.Invoke();
+        if (box.Quota == null || !boxes.ContainsKey(box.Quota)) return;
+
+        Vector3 prevBoxPos = box.transform.position;
+        bool accepted = box.Quota.TryAddProgress(fish);
+
+        if (!accepted) OnQuotaSDGFailed?.Invoke();
+
+
+        Destroy(fish);
     }
 
     public void ClearAll() //when all quotas need to be cleared or coroutines need to be stopped
