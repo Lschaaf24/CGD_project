@@ -22,6 +22,10 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private TMP_Text captainWeightTxt;
     [SerializeField] private TMP_Text captainProgressTxt;
 
+    [Header("CargoBox")]
+    [SerializeField] private CargoBox boxPrefab;
+    [SerializeField] private Transform boxSpawnPoint;
+
     [Header("Quota Settings")]
     [SerializeField] private List<QuotaDataSO> availableQuotas;
     [SerializeField] private Quota quotaPrefab;
@@ -35,9 +39,11 @@ public class QuotaManager : MonoBehaviour
     private bool captainBusy;
 
     private readonly List<Quota> activeQuotas = new();
+    private readonly Dictionary<Quota, CargoBox> boxes = new();
     private bool acceptingQuotas = true;
 
     public int ActiveCount => activeQuotas.Count;
+
 
     private void Awake()
     {
@@ -48,7 +54,7 @@ public class QuotaManager : MonoBehaviour
         maxQuotas = GameManager.instance.GetLevelDataSO().getQuotaLimit();
         captainUI.alpha = 0f;
     }
-    public bool TryRandomGenerateQuota()
+    public bool TryRandomGenerateQuota() //Generates a quota from the start
     {
         if (!acceptingQuotas || captainBusy) return false;
         if (activeQuotas.Count >= maxQuotas) return false;
@@ -58,76 +64,7 @@ public class QuotaManager : MonoBehaviour
         return true;
 
     }
-
-
-    private void HandleCompleted(Quota quota)
-    {
-        Remove(quota);
-        OnQuotaCompleted?.Invoke(quota.Data);
-    }
-    private void HandleFailed(Quota quota)
-    {
-        Remove(quota);
-        OnQuotaFailed?.Invoke(quota.Data);
-    }
-
-    private void HandleSDGPass()
-    {
-        OnQuotaSDGPassed?.Invoke();
-    }
-
-    private void Remove(Quota quota)
-    {
-        quota.OnCompleted -= HandleCompleted;
-        quota.OnFailed -= HandleFailed;
-        quota.OnSDGPassed -= HandleSDGPass;
-        activeQuotas.Remove(quota);
-        OnQuotaRemoved?.Invoke(quota);
-        Destroy(quota.gameObject);
-    }
-    public bool MatchesActiveQuotas(Item item)
-    {
-        foreach(var quota in activeQuotas.ToArray())
-        {
-            if(quota.Accepts(item)) return true;
-        }
-        return false;
-    }
-
-    void OnEnable()
-    {
-        basket.OnFishCollected += HandleFishCollected;
-        deathbox.OnFishEntered += HandleFishRelease;
-        deathbox.OnCargoEntered += HandleCargoReleased;
-    }
-
-    void OnDisable()
-    {
-        basket.OnFishCollected -= HandleFishCollected;
-        deathbox.OnFishEntered -= HandleFishRelease;
-        deathbox.OnCargoEntered -= HandleCargoReleased;
-    }
-    public void HandleFishCollected(Item item)
-    {
-        bool accepted = false;
-        foreach (var quota in activeQuotas.ToArray())
-        {
-            if (quota.TryAddProgress(item)) { accepted = true; break; }
-        }
-
-        if (!accepted) OnQuotaSDGFailed?.Invoke();
-    }
-
-    private void HandleFishRelease(Item fish)
-    {
-        if (MatchesActiveQuotas(fish)) OnQuotaSDGFailed?.Invoke();
-        else OnQuotaSDGPassed?.Invoke();
-    }
-    private void HandleCargoReleased()
-    {
-        OnQuotaSDGFailed?.Invoke();
-    }
-    private IEnumerator AnnounceThenAddQuota(QuotaDataSO data)
+    private IEnumerator AnnounceThenAddQuota(QuotaDataSO data) // Makes the captain say the quota before the quotaUI is displayed
     {
         captainBusy = true;
 
@@ -144,8 +81,7 @@ public class QuotaManager : MonoBehaviour
 
         AddQuota(data);
     }
-
-    private IEnumerator FadeCaptain(float from, float to, float duration)
+    private IEnumerator FadeCaptain(float from, float to, float duration)//UI for captain speech bubble
     {
         float t = 0f;
         while (t < duration)
@@ -156,11 +92,16 @@ public class QuotaManager : MonoBehaviour
         }
         captainUI.alpha = to;
     }
-
-    private void AddQuota(QuotaDataSO data)
+    private void AddQuota(QuotaDataSO data) //Quota prefab is instantiated into the game so quota is added to the list of active quotas
     {
         var quota = Instantiate(quotaPrefab);
         quota.Init(data);
+
+        var box = Instantiate(boxPrefab, boxSpawnPoint.position, boxSpawnPoint.rotation);
+        box.init(quota);
+        box.OnFishDeposited += HandleFishDeposited;
+
+        boxes.Add(quota, box);
 
         quota.OnCompleted += HandleCompleted;
         quota.OnFailed += HandleFailed;
@@ -170,7 +111,89 @@ public class QuotaManager : MonoBehaviour
         OnQuotaAdded?.Invoke(quota);
     }
 
-    public void ClearAll()
+
+    private void HandleCompleted(Quota quota) //called by quota script when player completes a quota fully
+    {
+        Remove(quota);
+        OnQuotaCompleted?.Invoke(quota.Data); // called into scorechecker and gamemanager
+    }
+    private void HandleFailed(Quota quota) //called by quota script if player fails to complete the quota via time running out
+    {
+        Remove(quota);
+        OnQuotaFailed?.Invoke(quota.Data); // called into scorechecker and gamemanager
+    }
+
+    private void HandleSDGPass()
+    {
+        OnQuotaSDGPassed?.Invoke();
+    }
+
+    private void Remove(Quota quota) //when removing quotas it needs to disable all subscriptions for invoking functions and needs to removed from the active quotas list and then is
+    {
+        quota.OnCompleted -= HandleCompleted;
+        quota.OnFailed -= HandleFailed;
+        quota.OnSDGPassed -= HandleSDGPass;
+        activeQuotas.Remove(quota);
+        OnQuotaRemoved?.Invoke(quota); //called into quota UI to remove itself
+        Destroy(quota.gameObject);
+    }
+    public bool MatchesActiveQuotas(Item item) // needs to be rewritten for each box for scoring
+    {
+        foreach(var quota in activeQuotas.ToArray())
+        {
+            if(quota.Accepts(item)) return true;
+        }
+        return false;
+    }
+
+    void OnEnable() // used for basket invokes and SDG scoring via fish and cargo going off the ship
+    {
+        basket.OnFishCollected += HandleFishCollected;
+        deathbox.OnFishEntered += HandleFishRelease;
+        deathbox.OnCargoEntered += HandleCargoReleased;
+    }
+
+    void OnDisable() // used for when the quotamanager is ever removed so the subscriptions remove themselves
+    {
+        basket.OnFishCollected -= HandleFishCollected;
+        deathbox.OnFishEntered -= HandleFishRelease;
+        deathbox.OnCargoEntered -= HandleCargoReleased;
+    }
+    public void HandleFishCollected(Item item) //handles fish being thrown into the basket
+    {
+        bool accepted = false;
+        foreach (var quota in activeQuotas.ToArray())//goes through each quota
+        {
+            if (quota.TryAddProgress(item)) { accepted = true; break; } //checks if that quotas progress can be increased
+        }
+
+        if (!accepted) OnQuotaSDGFailed?.Invoke();//if the fish isnt accepted by any quotas then the sdg is called and the progess of any quotas is not increased
+    }
+
+    private void HandleFishRelease(Item fish)// handles fish being thrown off the boat
+    {
+        if (MatchesActiveQuotas(fish)) OnQuotaSDGFailed?.Invoke();//if fish is within the quota boundary the SDG score is decreased
+        else OnQuotaSDGPassed?.Invoke(); //else SDG score is increased
+    }
+    private void HandleCargoReleased(CargoBox box) //handles when cargo box is colliding with deathbox which will lower SDG score
+    {
+        OnQuotaSDGFailed?.Invoke();
+
+        if(box.Quota != null && boxes.ContainsKey(box.Quota))
+        {
+            var data = box.Quota.Data;
+            Remove(box.Quota);
+            OnQuotaFailed?.Invoke(data);
+        }
+
+    }
+
+    private void HandleFishDeposited(CargoBox box, Item fish, bool accepted)
+    {
+        if(!accepted) OnQuotaSDGFailed?.Invoke();
+    }
+
+    public void ClearAll() //when all quotas need to be cleared or coroutines need to be stopped
     {
         acceptingQuotas = false;
         StopAllCoroutines();

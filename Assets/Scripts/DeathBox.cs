@@ -7,7 +7,7 @@ public class DeathBox : MonoBehaviour
     private Transform objectToRespawn;
     [SerializeField] private GameObject respawnPos;
     public event Action<Item> OnFishEntered;
-    public event Action OnCargoEntered;
+    public event Action<CargoBox> OnCargoEntered;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,9 +34,12 @@ public class DeathBox : MonoBehaviour
             OnFishEntered?.Invoke(item);
         }
 
-        if (other.CompareTag("CargoBox"))
+        var cargo = other.GetComponentInParent<CargoBox>();
+        if (cargo != null)
         {
-            OnCargoEntered?.Invoke();
+            OnCargoEntered?.Invoke(cargo);
+            Destroy(cargo.gameObject);
+            return;
         }
 
         Destroy(other.gameObject);
