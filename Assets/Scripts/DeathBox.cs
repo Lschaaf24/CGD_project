@@ -23,6 +23,8 @@ public class DeathBox : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        other.GetComponent<ObstacleMove>()?.ResetSlide();
+
         if (other.CompareTag("Player") || other.TryGetComponent<BucketItem>(out _))
         {
             StartCoroutine(RespawnObject(other.transform));
@@ -38,7 +40,9 @@ public class DeathBox : MonoBehaviour
         if (cargo != null)
         {
             OnCargoEntered?.Invoke(cargo);
-            Destroy(cargo.gameObject);
+            StartCoroutine(RespawnObject(other.transform));
+
+            //Destroy(cargo.gameObject);
             return;
         }
 

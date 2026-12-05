@@ -8,14 +8,10 @@ public class FishData : ItemData
     [SerializeField] private bool isFish = true;
 
 
-    override public int GenerateWeight()
-    {
-        return Random.Range(minWeight, maxWeight);
-    }
 
     public override int GetWeight()
     {
-        return base.GetWeight();
+        return Random.Range(minWeight, maxWeight);
     }
 
 

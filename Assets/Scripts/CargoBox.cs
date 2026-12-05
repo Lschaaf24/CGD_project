@@ -12,6 +12,10 @@ public class CargoBox : MonoBehaviour
         Quota = quota;
     }
 
+    public void DepositFish(CargoBox box, Item item) 
+    {
+        OnFishDeposited?.Invoke(box, item);
+    }
 
 
 }
