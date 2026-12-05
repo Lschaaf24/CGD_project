@@ -53,7 +53,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   gravity: 7.5
-  frictionCoefficient: 0.2
+  frictionCoefficient: 0.1
   canFall: 0
   slidePaused: 0
 --- !u!33 &8961684129588654917
