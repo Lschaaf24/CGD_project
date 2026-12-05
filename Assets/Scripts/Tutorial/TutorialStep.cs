@@ -3,8 +3,6 @@ using System.Collections;
 using TMPro;
 using System;
 
-
-
 public class TutorialStep : MonoBehaviour
 {
 
@@ -19,7 +17,7 @@ public class TutorialStep : MonoBehaviour
     //[SerializeField] private GameObject bucketText;
 
 
-    [SerializeField] private float textDuration = 4f;
+    [SerializeField] private float textDuration = 8f;
     [SerializeField] private float lightDuration = 4f;
 
     
@@ -37,7 +35,7 @@ public class TutorialStep : MonoBehaviour
         fishText.SetActive(false);
 
 
-        //  bucketLight.SetActive(false);
+        //bucketLight.SetActive(false);
         //bucketText.SetActive(false);
     }
     public void FishPickedUpTutorial() 
@@ -58,7 +56,6 @@ public class TutorialStep : MonoBehaviour
         fishText.SetActive(false);
         fishLight.SetActive(false);
     }
-
 
     private IEnumerator ShowText(GameObject text)
     {

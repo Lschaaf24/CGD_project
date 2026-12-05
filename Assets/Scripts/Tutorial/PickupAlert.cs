@@ -25,16 +25,9 @@ public class PickupAlert : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         if (itemType == ItemType.Fish && manager != null )
         {
-            
-            
-
             manager.FishPickedUpTutorial();
-        }
-       
-      
-
+        } 
     }
-
     void Start()
     {
         
