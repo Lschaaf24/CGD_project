@@ -42,7 +42,7 @@ MonoBehaviour:
   Path: FMOD_Integration/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639312271090078658
+  lastModified: 639320737535292449
   FileSizes: []
   Exists: 1
 --- !u!114 &-4069038018526390602
@@ -127,7 +127,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 7530224467276975905}
   cacheVersion: 131861
-  cacheTime: 639312271090088667
+  cacheTime: 639320737535302449
   SerializableEventsDict:
   - key: event:/FishPickUp
     index: 0
@@ -228,7 +228,7 @@ MonoBehaviour:
   Path: FMOD_Integration/Desktop/FMODSound.bank
   Name: FMODSound
   StudioPath: bank:/FMODSound
-  lastModified: 639312271090068611
+  lastModified: 639320737535272547
   FileSizes: []
   Exists: 1
 --- !u!114 &5008857989160110035
@@ -282,7 +282,7 @@ MonoBehaviour:
   Path: FMOD_Integration/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639312271090088667
+  lastModified: 639320737535302449
   FileSizes:
   - Name: 
     Value: 1014
