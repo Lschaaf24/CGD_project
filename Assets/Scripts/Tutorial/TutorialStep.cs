@@ -10,7 +10,9 @@ public class TutorialStep : MonoBehaviour
     [SerializeField] private GameObject fishText;
     [SerializeField] private Color matchColor = Color.green;
     [SerializeField] private Color noMatchColor = Color.red;
-
+   
+    [SerializeField] private DialogueTyper dialogue;
+   
     private Light lightComponent;
 
     // [SerializeField] private GameObject bucketLight;
@@ -20,7 +22,6 @@ public class TutorialStep : MonoBehaviour
     [SerializeField] private float textDuration = 8f;
     [SerializeField] private float lightDuration = 4f;
 
-    
     private void Awake()
     {
         lightComponent = fishLight.GetComponentInChildren<Light>(true);
@@ -30,10 +31,9 @@ public class TutorialStep : MonoBehaviour
     {
         fishLight.SetActive(false);
         fishText.SetActive(false);
-
-       
+        string dialoguet = "Well done";
+        dialogue.StartDialogue(dialoguet);
         fishText.SetActive(false);
-
 
         //bucketLight.SetActive(false);
         //bucketText.SetActive(false);
@@ -52,6 +52,8 @@ public class TutorialStep : MonoBehaviour
         fishText.SetActive(true);
 
         yield return new WaitForSeconds(textDuration);
+        dialogue.StartDialogue("Well Done");
+
 
         fishText.SetActive(false);
         fishLight.SetActive(false);
@@ -63,15 +65,6 @@ public class TutorialStep : MonoBehaviour
         yield return new WaitForSeconds(textDuration);
         text.SetActive(false);
     }
-
- 
-    
-   
-
-
-
-
-
     // Update is called once per frame
     void Update()
     {
