@@ -603,6 +603,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 1287966705976228336, guid: 1d878647a65fb8e43b0e1defc28adcdf, type: 3}
+    - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: weightDisplay
       value: 
       objectReference: {fileID: 6714258565171190624}
