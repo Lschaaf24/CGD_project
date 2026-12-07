@@ -318,15 +318,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5360917651808823092, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.78484
+      value: -16.642183
       objectReference: {fileID: 0}
     - target: {fileID: 5360917651808823092, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.45222
+      value: -6.45022
       objectReference: {fileID: 0}
     - target: {fileID: 5360917651808823092, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 23.47899
+      value: 23.351837
       objectReference: {fileID: 0}
     - target: {fileID: 5360917651808823092, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: m_LocalRotation.w
@@ -518,6 +518,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8340055309168635435}
     m_Modifications:
+    - target: {fileID: 2866486902503301171, guid: 787b36075e7d187428aa1eb282d1a3a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f7baf13280808474fb1a65ee2f332645, type: 2}
     - target: {fileID: 3749584366646598413, guid: 787b36075e7d187428aa1eb282d1a3a3, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5
@@ -536,7 +540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3749584366646598413, guid: 787b36075e7d187428aa1eb282d1a3a3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.111
+      value: -0.027
       objectReference: {fileID: 0}
     - target: {fileID: 3749584366646598413, guid: 787b36075e7d187428aa1eb282d1a3a3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -578,6 +582,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: cd5606664b97dca409804f7488a46dad, type: 2}
+    - target: {fileID: 7398837957249024079, guid: 787b36075e7d187428aa1eb282d1a3a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 17e30ad4075b0e74a946a122b49a9484, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
