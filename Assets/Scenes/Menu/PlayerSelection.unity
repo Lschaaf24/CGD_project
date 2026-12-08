@@ -124,11 +124,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1623669797536288935, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
   m_PrefabInstance: {fileID: 4771607134638457112}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &89773016 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7801120260784979432, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
-  m_PrefabInstance: {fileID: 1692744342}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &114636739
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -652,11 +647,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 326032639}
   m_CullTransparentMesh: 1
---- !u!1 &365381223 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7801120260784979432, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
-  m_PrefabInstance: {fileID: 711061678}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &466232617
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -980,7 +970,7 @@ PrefabInstance:
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerModel
       value: 
-      objectReference: {fileID: 844329645}
+      objectReference: {fileID: 2790241037408114468, guid: 32d9e79da54d4784caafbaabad27b0ec, type: 3}
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerNumber
       value: 3
@@ -1231,11 +1221,6 @@ MonoBehaviour:
   - {fileID: 1088621144}
   - {fileID: 1670851143}
   - {fileID: 654881864}
---- !u!1 &844329645 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7801120260784979432, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
-  m_PrefabInstance: {fileID: 466232617}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &988489566
 GameObject:
   m_ObjectHideFlags: 0
@@ -1402,11 +1387,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &1076321475 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7801120260784979432, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
-  m_PrefabInstance: {fileID: 1912383984}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1088621138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1530,7 +1510,7 @@ PrefabInstance:
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerModel
       value: 
-      objectReference: {fileID: 365381223}
+      objectReference: {fileID: 2790241037408114468, guid: 32d9e79da54d4784caafbaabad27b0ec, type: 3}
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerNumber
       value: 1
@@ -1793,7 +1773,7 @@ PrefabInstance:
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerModel
       value: 
-      objectReference: {fileID: 1076321475}
+      objectReference: {fileID: 2790241037408114468, guid: 32d9e79da54d4784caafbaabad27b0ec, type: 3}
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerNumber
       value: 2
@@ -1839,6 +1819,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 988489567}
     m_Modifications:
+    - target: {fileID: 45669172155778959, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -8957968901536596610, guid: f5a1ec6334c1d8544a78a757c2ecf14d, type: 3}
     - target: {fileID: 7424453533849659218, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3
@@ -2367,7 +2351,7 @@ PrefabInstance:
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerModel
       value: 
-      objectReference: {fileID: 89773016}
+      objectReference: {fileID: 2790241037408114468, guid: 32d9e79da54d4784caafbaabad27b0ec, type: 3}
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerNumber
       value: 0

@@ -20,24 +20,24 @@ public class PlayerInputManager : MonoBehaviour
 
     void Update()
     {
-        //foreach (var gamepad in Gamepad.all)
-        //{
-        //    if (gamepad.buttonSouth.wasPressedThisFrame && spawn < spawnPoints.Count && !joinedGamePads.Contains(gamepad))
-        //    {
-
-        //        var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Gamepad", pairWithDevice: gamepad);       
-        //        AssignHatColour(player.GetComponent<PlayerController>());
-        //        player.transform.position = spawnPoints[spawn].position;
-        //        player.SwitchCurrentActionMap("Player");
-        //        joinedGamePads.Add(gamepad);
-
-        //        spawn++;
-
-        //        player.GetComponent<PlayerController>().AssignControllerType(gamepad);
-
-        //    }
-        //}
         foreach (var gamepad in Gamepad.all)
+        {
+            if (gamepad.buttonSouth.wasPressedThisFrame && spawn < spawnPoints.Count && !joinedGamePads.Contains(gamepad))
+            {
+
+                var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Gamepad", pairWithDevice: gamepad);       
+                //AssignHatColour(player.GetComponent<PlayerController>());
+                player.transform.position = spawnPoints[spawn].position;
+                player.SwitchCurrentActionMap("Player");
+                joinedGamePads.Add(gamepad);
+
+                spawn++;
+
+                player.GetComponent<PlayerController>().AssignControllerType(gamepad);
+
+            }
+        }
+       /* foreach (var gamepad in Gamepad.all)
         {
             if (gamepad.buttonSouth.wasPressedThisFrame && !joinedGame)
             {
@@ -45,7 +45,7 @@ public class PlayerInputManager : MonoBehaviour
                 joinedGame = true;  
             }
 
-        }
+        }*/
     }
 
 
