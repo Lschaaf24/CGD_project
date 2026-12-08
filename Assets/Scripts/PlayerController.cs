@@ -150,11 +150,10 @@ public class PlayerController : MonoBehaviour
             {
                 if (task.EnterTask(this)) 
                 {
-                    if (!task.isTaskCompleted()) 
-                    {
-                        inTask = true;
-                        interactedObject = closestObject;
-                    }
+                    //Player is now occupied by task so inTask must be set to true
+                    inTask = true;
+                    interactedObject = closestObject;
+
                 }
             }
             inputIcon.targetObject = null;
