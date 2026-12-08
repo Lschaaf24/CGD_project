@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8564067840364491472}
   - component: {fileID: 460483569504914617}
   - component: {fileID: 8153741460924112366}
+  - component: {fileID: 4514534850177416970}
   m_Layer: 6
   m_Name: SlidingBox
   m_TagString: CargoBox
@@ -51,8 +52,8 @@ MonoBehaviour:
   cargoLayer:
     serializedVersion: 2
     m_Bits: 512
-  gravity: 9.81
-  frictionCoefficient: 0.03
+  gravity: 7.5
+  frictionCoefficient: 0.1
   canFall: 0
   slidePaused: 0
 --- !u!33 &8961684129588654917
@@ -160,3 +161,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &4514534850177416970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3011067336866737475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c90ed32e257234a4b91c1090fdbe859c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoBox

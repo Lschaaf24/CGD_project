@@ -9,9 +9,10 @@ public class Item : MonoBehaviour
     [SerializeField] protected float minSpeedMult = 0.0f;
     [SerializeField] protected float maxSpeedMult = 1f;
 
-    [SerializeField] private ItemData itemType;
+    [SerializeField] private ItemData itemData;
 
     [SerializeField] private int weight;
+    public bool isFish = false;
 
     protected float throwSpeedMult;
     protected Rigidbody rb;
@@ -25,12 +26,13 @@ public class Item : MonoBehaviour
 
     private float signOfCharge = 1f;
 
+
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
 
-     
-        weight = itemType.GenerateWeight();
+        weight = itemData.GetWeight();
+        isFish = itemData.GetType() == typeof(FishData);
     }
 
     protected virtual void Update()
@@ -157,7 +159,7 @@ public class Item : MonoBehaviour
     }
     public ItemData GetItemData() 
     {
-        return itemType;
+        return itemData;
     }
 
     public int GetWeight() 

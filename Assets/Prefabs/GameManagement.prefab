@@ -654,11 +654,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_Spacing
-      value: 0
+      value: 18.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
+      propertyPath: m_Padding.m_Top
+      value: -318
       objectReference: {fileID: 0}
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_ChildAlignment
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
+      propertyPath: m_Padding.m_Left
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
+      propertyPath: m_ChildScaleWidth
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
+      propertyPath: m_ChildScaleHeight
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_ChildControlWidth
@@ -667,6 +683,14 @@ PrefabInstance:
     - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_ChildControlHeight
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
+      propertyPath: m_ChildForceExpandWidth
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1303691556344264208, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
+      propertyPath: m_ChildForceExpandHeight
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1611912025262492780, guid: 294c44ab75ea4ad43ac5233f721cb1d9, type: 3}
       propertyPath: m_Colors.m_SelectedColor.b
