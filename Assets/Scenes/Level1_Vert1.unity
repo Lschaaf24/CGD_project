@@ -1099,7 +1099,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4477427183708227263, guid: bec7fe2338a8c174593f30421149b525, type: 3}
       propertyPath: maxQuotas
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4477427183708227263, guid: bec7fe2338a8c174593f30421149b525, type: 3}
       propertyPath: boxSpawnPoint
@@ -1152,7 +1152,7 @@ PrefabInstance:
     - target: {fileID: 4900000685972234225, guid: bec7fe2338a8c174593f30421149b525, type: 3}
       propertyPath: currentLevel
       value: 
-      objectReference: {fileID: 11400000, guid: a2f9def90a93bde448c7bfc318ccdda7, type: 2}
+      objectReference: {fileID: 11400000, guid: c21b8571e5c6731448f6daa22aa58e83, type: 2}
     - target: {fileID: 4900000685972234225, guid: bec7fe2338a8c174593f30421149b525, type: 3}
       propertyPath: endScreen_text
       value: 
