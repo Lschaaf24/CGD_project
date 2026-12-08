@@ -127,14 +127,12 @@ public class GameManager : MonoBehaviour
     }
     private void HandleQuotaFailed(QuotaDataSO sO)
     {
-        Debug.Log("Failed Quota");
         //quotaManager.TryRandomGenerateQuota();
 
     }
 
     private void HandleQuotaCompleted(QuotaDataSO sO)
     {
-        Debug.LogWarning("Completed Quota");
         StartCoroutine(QuotaCompleteText());
         //Debug.Log("Completed Quota");
         //quotaManager.TryRandomGenerateQuota();

@@ -33,7 +33,6 @@ public class Quota : MonoBehaviour
     {
         if (!Accepts(item)) return false;
 
-        Debug.Log("scored");
         progress++;
         OnProgressChanged?.Invoke(progress, Data.getTargetNum());
         OnSDGPassed?.Invoke();
@@ -50,7 +49,6 @@ public class Quota : MonoBehaviour
 
     public bool Accepts(Item item)
     {
-        Debug.Log("scored");
 
         if (finished) return false;
 

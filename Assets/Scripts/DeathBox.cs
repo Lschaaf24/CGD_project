@@ -34,15 +34,17 @@ public class DeathBox : MonoBehaviour
         if (other.TryGetComponent(out Item item) && item.GetItemData() is FishData)
         {
             OnFishEntered?.Invoke(item);
+            Destroy(other.gameObject);
+            return;
         }
 
         var cargo = other.GetComponentInParent<CargoBox>();
         if (cargo != null)
         {
             OnCargoEntered?.Invoke(cargo);
-            StartCoroutine(RespawnObject(other.transform));
+            //StartCoroutine(RespawnObject(other.transform));
 
-            //Destroy(cargo.gameObject);
+            Destroy(cargo.gameObject);
             return;
         }
 
@@ -54,6 +56,9 @@ public class DeathBox : MonoBehaviour
     private IEnumerator RespawnObject(Transform go)
     {
         yield return new WaitForSeconds(1);
+
+        if (go == null)
+            yield return null;
 
         go.position = respawnPos.transform.position;
         if (go.GetComponent<Rigidbody>() != null)

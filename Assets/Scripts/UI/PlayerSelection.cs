@@ -32,7 +32,6 @@ public class PlayerSelection : MonoBehaviour
     void Start()
     {
         playerManager = FindFirstObjectByType<PlayerManager>();
-        print(playerManager.gameObject);
 
        
     }
