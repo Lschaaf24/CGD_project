@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: 7b4a2f6f6cdfa0a4698ab360f949de42
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - playerModel: {fileID: 2790241037408114468, guid: 32d9e79da54d4784caafbaabad27b0ec, type: 3}
+  - textJoin: {instanceID: 0}
+  - fishLeft: {instanceID: 0}
+  - fishRight: {instanceID: 0}
+  - selectedColour: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

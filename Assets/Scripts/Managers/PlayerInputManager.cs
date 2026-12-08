@@ -20,7 +20,7 @@ public class PlayerInputManager : MonoBehaviour
 
     void Update()
     {
-        foreach (var gamepad in Gamepad.all)
+        /*foreach (var gamepad in Gamepad.all)
         {
             if (gamepad.buttonSouth.wasPressedThisFrame && spawn < spawnPoints.Count && !joinedGamePads.Contains(gamepad))
             {
@@ -36,16 +36,16 @@ public class PlayerInputManager : MonoBehaviour
                 player.GetComponent<PlayerController>().AssignControllerType(gamepad);
 
             }
-        }
-       /* foreach (var gamepad in Gamepad.all)
+        }*/
+        foreach (var gamepad in Gamepad.all)
         {
             if (gamepad.buttonSouth.wasPressedThisFrame && !joinedGame)
             {
                 SpawnPlayers();
-                joinedGame = true;  
+                joinedGame = true;
             }
 
-        }*/
+        }
     }
 
 
@@ -80,7 +80,7 @@ public class PlayerInputManager : MonoBehaviour
         {
             var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Gamepad", pairWithDevice: playerinfo.gamepad);
             
-            AssignHatColour(player.GetComponent<PlayerController>(), playerinfo.playerNum);
+            //AssignHatColour(player.GetComponent<PlayerController>(), playerinfo.playerNum);
             
             player.transform.position = spawnPoints[playerinfo.playerNum].position;
             

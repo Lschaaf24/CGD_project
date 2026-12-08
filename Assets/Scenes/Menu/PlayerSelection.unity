@@ -1822,7 +1822,7 @@ PrefabInstance:
     - target: {fileID: 45669172155778959, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: -8957968901536596610, guid: f5a1ec6334c1d8544a78a757c2ecf14d, type: 3}
+      objectReference: {fileID: -6237953871713410747, guid: 4e733e57e1dabef449c29b620f55cd5a, type: 3}
     - target: {fileID: 7424453533849659218, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3
