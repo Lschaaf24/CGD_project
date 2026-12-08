@@ -60,6 +60,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
+    [SerializeField] private Animator animator;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
