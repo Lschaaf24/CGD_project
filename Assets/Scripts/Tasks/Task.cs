@@ -133,6 +133,7 @@ public class Task : MonoBehaviour
 
 
         Debug.Log("ENTERED");
+        Debug.Log(playersRequired);
         if(currentPlayers < playersRequired) 
         {
             engagedPlayers.Add(player);
