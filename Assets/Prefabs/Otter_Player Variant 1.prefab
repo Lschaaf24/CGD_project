@@ -543,7 +543,7 @@ PrefabInstance:
     - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: hat
       value: 
-      objectReference: {fileID: 1005864376386416027}
+      objectReference: {fileID: 2958842478159153444}
     - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: inTask
       value: 0
@@ -793,9 +793,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 787b36075e7d187428aa1eb282d1a3a3, type: 3}
---- !u!1 &1005864376386416027 stripped
+--- !u!1 &2958842478159153444 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 5782662900962336144, guid: 787b36075e7d187428aa1eb282d1a3a3, type: 3}
+  m_CorrespondingSourceObject: {fileID: 8411108482254158127, guid: 787b36075e7d187428aa1eb282d1a3a3, type: 3}
   m_PrefabInstance: {fileID: 6752489134390767627}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &4565725188676792700 stripped

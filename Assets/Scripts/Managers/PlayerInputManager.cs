@@ -80,7 +80,7 @@ public class PlayerInputManager : MonoBehaviour
         {
             var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Gamepad", pairWithDevice: playerinfo.gamepad);
             
-            //AssignHatColour(player.GetComponent<PlayerController>(), playerinfo.playerNum);
+            AssignHatColour(player.GetComponent<PlayerController>(), playerinfo.playerNum);
             
             player.transform.position = spawnPoints[playerinfo.playerNum].position;
             
