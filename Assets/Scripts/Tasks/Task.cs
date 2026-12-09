@@ -106,6 +106,11 @@ public class Task : MonoBehaviour
         }
     }
 
+    protected virtual void OnRequiredItemMissing()
+    {
+        
+    }
+
     public bool EnterTask(PlayerController player) 
     {
         if (!taskReady) return false;
@@ -115,6 +120,7 @@ public class Task : MonoBehaviour
         {
             if(heldItem == null || heldItem.GetItemData() != requiredItem) 
             {
+                OnRequiredItemMissing();
                 return false;
             }
         }

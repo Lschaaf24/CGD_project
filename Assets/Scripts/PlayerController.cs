@@ -309,7 +309,8 @@ public class PlayerController : MonoBehaviour
 
                 BucketItem bucket = GetHeldItem()?.GetComponent<BucketItem>();
                 if (closestObject.GetComponent<RepairTask>() && !bucket) return;
-                if (!closestObject.GetComponent<RepairTask>() && GetHeldItem()) return; 
+                if (!closestObject.GetComponent<RepairTask>() && 
+                !closestObject.GetComponent<FishingTask>() && GetHeldItem()) return; 
 
             }
             inputIcon.targetObject = closestObject.transform;
@@ -368,6 +369,15 @@ public class PlayerController : MonoBehaviour
 
     public Item SwapItem(Item item, Transform senderTransform) 
     {
+        isChargingThrow = false; // to cancel the throw charing event when bait is handed to rod -> limit game errors
+
+        if (throwIndication != null)
+        {
+            throwIndication.UpdateChargeMeter(0f);
+            throwIndication.gameObject.SetActive(false);
+        }
+        
+        
         if (item != null) 
         {
             item.transform.SetParent(transform, false);

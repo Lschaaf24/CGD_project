@@ -40,6 +40,10 @@ public class FishingTask: Task
     private Sprite normalReadySprite;
     private Quaternion normalReadyRotation;
     private bool warningActive;
+    [Header ("Bait required prompt")]
+    [SerializeField] private GameObject baitRequiredIcon;
+    [SerializeField, Min(0.1f)] private float baitPromptDuration = 1.5f;
+    private float baitPromptHideTime;
 
 
     float difference = 0;
@@ -51,11 +55,19 @@ public class FishingTask: Task
 
     private void Awake()
     {
+        HideBaitPrompt();
+
         reelUI.value = reelPercentage/100;
         interval += UnityEngine.Random.Range(-4, 4);
     }
     protected override void Update()
     {
+        if (baitRequiredIcon != null && baitRequiredIcon.activeSelf &&
+         (!taskReady || reeling || Time.time>= baitPromptHideTime))
+         {
+            HideBaitPrompt();
+         }
+
         if (taskReady == false && persistentTask && isCompleted == true)
         {
             elapsed_time += Time.deltaTime;
@@ -117,6 +129,8 @@ public class FishingTask: Task
 
     private void ExpireFishingOpportunity()
     {
+        HideBaitPrompt();
+
         opportunityElapsed = 0f;
         elapsed_time = 0f;
 
@@ -139,6 +153,17 @@ public class FishingTask: Task
     protected override void BeginTask() 
     {
         base.BeginTask();
+        HideBaitPrompt();
+
+        if (currentItem != null)
+        {
+            currentItem.gameObject.SetActive(false);
+            Destroy(currentItem.gameObject);
+            currentItem = null;
+        }
+        opportunityElapsed = 0f;
+        ResetFishingWarning();
+
         reeling = true;
         reelUI.gameObject.SetActive(true);
         lossRate = UnityEngine.Random.Range(minLossRate, maxLossRate);
@@ -210,6 +235,27 @@ public class FishingTask: Task
         handle.transform.localScale = Vector3.one * Mathf.Clamp(handle.transform.localScale.x, 2, 3);
     }
 
+    protected override void OnRequiredItemMissing()
+    {
+       // Debug.Log("Bait prompt on " + name + ". Icon assigned: " + (baitRequiredIcon != null));
+
+        if (baitRequiredIcon == null) return;
+        baitPromptHideTime = Time.time + baitPromptDuration;
+        baitRequiredIcon.SetActive(true);
+    
+    }
+    private void HideBaitPrompt()
+    {
+        if (baitRequiredIcon != null)
+        {
+            baitRequiredIcon.SetActive(false);
+        }
+        baitPromptHideTime = 0f;
+    }
+
+
+
+
     private void LateUpdate()
         {
             if (readyIcon == null)
@@ -276,6 +322,7 @@ public class FishingTask: Task
 
     private void OnDisable()
     {   
+        HideBaitPrompt();
         ResetFishingWarning();
     }
 
