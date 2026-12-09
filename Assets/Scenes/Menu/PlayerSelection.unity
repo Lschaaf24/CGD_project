@@ -2366,7 +2366,7 @@ PrefabInstance:
       objectReference: {fileID: 64684185}
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: NextLevel
-      value: Level1_Vert1
+      value: LevelSelector
       objectReference: {fileID: 0}
     - target: {fileID: 4106717869863166694, guid: 054f43d9c2c3aaa448cfbbceb61590d4, type: 3}
       propertyPath: playerModel

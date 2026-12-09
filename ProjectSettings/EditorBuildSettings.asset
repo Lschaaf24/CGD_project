@@ -8,15 +8,15 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Menu/Menu Screen.unity
     guid: 2d38b6e8d9cbf8348b2fe4d905513528
-  - enabled: 0
-    path: Assets/Scenes/LevelSelector.unity
-    guid: 3863c8a6b75c5f64c98aae96b5b62cef
   - enabled: 1
     path: Assets/Scenes/Menu/M_MainMenu.unity
     guid: 98a05620c2bcfec40b4c30573b86f55f
   - enabled: 1
     path: Assets/Scenes/Menu/PlayerSelection.unity
     guid: a7132ad1b6a636b46866fe7a02c74436
+  - enabled: 1
+    path: Assets/Scenes/LevelSelector.unity
+    guid: 3863c8a6b75c5f64c98aae96b5b62cef
   - enabled: 1
     path: Assets/Scenes/Level1_Vert1.unity
     guid: cf140e085029588479fb7dd47c7a6e5d
