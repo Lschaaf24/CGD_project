@@ -331,6 +331,7 @@ public class PlayerController : MonoBehaviour
             //{
             //    priority = 2;
             //}
+
             if(obj.GetComponent<CargoBox>() != null) 
             {
                 priority = 2;

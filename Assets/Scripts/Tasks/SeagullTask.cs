@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,31 +14,23 @@ public class SeagullTask : Task
     {
         base.BeginTask();
         sliderUI.gameObject.SetActive(true);
+        sliderUI.value = savePercentage / 100f;
         interacting = true;
     }
 
     protected override void EndTask()
     {
         base.EndTask();
-        sliderUI.gameObject.SetActive(true);
+        sliderUI.gameObject.SetActive(false);
+        savePercentage = 0f;
         interacting = false;
-    }
-
-    public override void LeaveTask(PlayerController player)
-    {
-        base.LeaveTask(player);
-        if (interacting)
-        {
-            interacting = false;
-        }
     }
 
     public override void TaskAction()
     {
         if (!interacting) return;
+        
         savePercentage += saveGain;
-        //inputCount++;
-        //lastInputTime = Time.time;
 
         if (savePercentage >= 100)
         {
@@ -52,5 +43,9 @@ public class SeagullTask : Task
     protected override void Update()
     {
         base.Update();
+        if (interacting)
+        {
+            sliderUI.value = Mathf.Lerp(sliderUI.value, savePercentage / 100f, Time.deltaTime * 5f);
+        }
     }
 }
