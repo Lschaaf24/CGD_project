@@ -45,6 +45,8 @@ public class SeagullBehavior : MonoBehaviour
 
     private float stateTimer;
     private Vector3 orbitCenter;
+
+
     private float orbitRadius;
     private float orbitHeight;
     private float orbitDuration;
@@ -58,7 +60,6 @@ public class SeagullBehavior : MonoBehaviour
 
     private GameObject closestFish;
     private GameObject heldFish;
-    private Transform playerTransform;
 
     private Vector3 velocity;
     private float flightTime;
@@ -87,14 +88,6 @@ public class SeagullBehavior : MonoBehaviour
 
 
         SeagullMovement();
-
-        if (heldFish != null && heldFish.transform.parent != null)
-        {
-            //playerTransform = heldFish.transform.parent;
-            playerTransform.GetComponent<PlayerController>().enabled = false;
-            playerTransform.position = holdItemPoint.position;
-        }
-
 
     }
 
@@ -129,19 +122,20 @@ public class SeagullBehavior : MonoBehaviour
         {
             CollectFish();
         }
-
-
     }
 
     private void CollectFish()
     {
         heldFish = closestFish;
 
-        if (heldFish.transform.parent != null)
+        if(heldFish.transform.parent != null)
         {
-            playerTransform = heldFish.transform.parent;
-        }
+            Transform playerTransform = heldFish.transform.parent;
+            playerTransform.position = holdItemPoint.position;
+            playerTransform.GetComponent<PlayerController>().enabled = false;
 
+
+        }
         heldFish.transform.SetParent(transform);
         heldFish.transform.position = holdItemPoint.position;
         heldFish.GetComponent<Collider>().enabled = false;

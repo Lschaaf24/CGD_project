@@ -554,6 +554,7 @@ GameObject:
   - component: {fileID: 2214030823641906037}
   - component: {fileID: 6832014398681273113}
   - component: {fileID: 4158092145520233242}
+  - component: {fileID: 6051183842028151412}
   m_Layer: 6
   m_Name: Bucket
   m_TagString: Untagged
@@ -703,11 +704,31 @@ MonoBehaviour:
   maxChargeTime: 1.2
   minSpeedMult: 0.5
   maxSpeedMult: 1
-  itemType: {fileID: 11400000, guid: f0a8d0d56f4b4a140a4fe64a9feb56c8, type: 2}
-  itemWeight: 0
+  itemData: {fileID: 11400000, guid: f0a8d0d56f4b4a140a4fe64a9feb56c8, type: 2}
+  weight: 0
+  isFish: 0
   waterProjectile: {fileID: 3779141347178682206, guid: a72817ac2b25b56418eeb4f83f51523b, type: 3}
   water: {fileID: 6130832141976445233}
   throwWater: {fileID: 2517343859629728800, guid: f879b0c757274c44cb9c5f96c1050b68, type: 3}
+--- !u!114 &6051183842028151412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7405823279860287245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a220629d64c2f4a48a62abcbc267e8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleMove
+  cargoLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  gravity: 9.81
+  frictionCoefficient: 0.03
+  canFall: 0
+  slidePaused: 0
 --- !u!1001 &2947360771055815833
 PrefabInstance:
   m_ObjectHideFlags: 0

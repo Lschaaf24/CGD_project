@@ -5,10 +5,6 @@ using UnityEngine;
 
 public class ObstacleMove : MonoBehaviour
 {
-
-    [SerializeField] private Transform startTrans;
-    [SerializeField] private Transform endTrans;
-
     [SerializeField] private LayerMask cargoLayer;
 
 
@@ -21,9 +17,9 @@ public class ObstacleMove : MonoBehaviour
     float angle = 0.0f;
 
     [Range(0, 10)]
-    [SerializeField] float gravity = 0.0f;
+    [SerializeField] float gravity = 9.81f;
 
-    [SerializeField] float frictionCoefficient;
+    [SerializeField] float frictionCoefficient = 0.03f;
 
     float currentSpeed = 0.0f;
 
@@ -33,15 +29,18 @@ public class ObstacleMove : MonoBehaviour
 
     private float blockedDirection = 0f;
 
+    float externalForce = 0.0f;
+
+
 
     void Start()
     {
-        direction = (endTrans.position - startTrans.position).normalized;
+        direction = Vector3.right;
+       // direction = (endTrans.position - startTrans.position).normalized;
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        //Debug.Log(currentSpeed);
         float rawAngle = Camera.main.transform.eulerAngles.z;
         if (rawAngle > 180f) rawAngle -= 360f;
         angle = rawAngle;
@@ -51,17 +50,18 @@ public class ObstacleMove : MonoBehaviour
 
         float maxFrictionAcceleration = Mathf.Abs(Mathf.Cos(rad)) * gravity * frictionCoefficient;
 
-        netAcceleration = 0f;
+        float drivingAcceleration = gravityAcceleration + externalForce;
+
 
         if (Mathf.Abs(currentSpeed) > 0.01f)
         {
-            netAcceleration = gravityAcceleration - (Mathf.Sign(currentSpeed) * maxFrictionAcceleration);
+            netAcceleration = drivingAcceleration - (Mathf.Sign(currentSpeed) * maxFrictionAcceleration);
         }
         else
         {
-            if (Mathf.Abs(gravityAcceleration) > maxFrictionAcceleration)
+            if (Mathf.Abs(drivingAcceleration) > maxFrictionAcceleration)
             {
-                netAcceleration = gravityAcceleration - (Mathf.Sign(gravityAcceleration) * maxFrictionAcceleration);
+                netAcceleration = drivingAcceleration - (Mathf.Sign(drivingAcceleration) * maxFrictionAcceleration);
             }
             else
             {
@@ -72,7 +72,7 @@ public class ObstacleMove : MonoBehaviour
 
         if (slidePaused)
         {
-            if (gravityAcceleration * blockedDirection < -0.05f)
+            if (drivingAcceleration * blockedDirection < -0.05f)
             {
                 slidePaused = false;
                 blockedDirection = 0f;
@@ -83,13 +83,18 @@ public class ObstacleMove : MonoBehaviour
             }
         }
 
-        currentSpeed += netAcceleration * Time.deltaTime;
-        transform.position += direction * currentSpeed  * Time.deltaTime;
+        bool fightingMomentum = (externalForce != 0f) && (Mathf.Sign(externalForce) != Mathf.Sign(currentSpeed));
+        float effectivePull = fightingMomentum ? externalForce * 1.75f : externalForce;
 
-        if (!canFall) 
-        {
-            ClampToPath();
-        }
+        currentSpeed += netAcceleration * Time.fixedDeltaTime;
+
+        currentSpeed = Mathf.Clamp(currentSpeed, -2.5f, 2.5f); 
+        externalForce = 0;
+
+
+        transform.position += direction * currentSpeed  * Time.fixedDeltaTime;
+
+   
 
     }
 
@@ -134,7 +139,7 @@ public class ObstacleMove : MonoBehaviour
         float dot = Vector3.Dot(displacement.normalized, direction * Mathf.Sign(currentSpeed));
         if (dot > 0.7071f && MathF.Abs(currentSpeed) > 0.75f)
         {
-            player.stunPlayer();
+            //player.stunPlayer();
         }
     }
     private void OnCollisionEnter(Collision collision)
@@ -145,24 +150,6 @@ public class ObstacleMove : MonoBehaviour
     private void OnCollisionStay(Collision collision)
     {
         HandleCollision(collision);
-    }
-    private void ClampToPath()
-    {
-        Vector3 path = endTrans.position - startTrans.position;
-        float maxDistance = path.magnitude;
-
-        float progress = Vector3.Dot(transform.position - startTrans.position, path.normalized);
-
-        if(currentSpeed < 0f && progress <= 0f) 
-        {
-            transform.position = startTrans.position;
-            currentSpeed = 0f;
-        }
-        else if( currentSpeed > 0f && progress >= maxDistance) 
-        {
-            transform.position = endTrans.position;
-            currentSpeed = 0f;
-        }
     }
 
 
@@ -178,39 +165,22 @@ public class ObstacleMove : MonoBehaviour
             blockedDirection = 1f;
 
         currentSpeed = 0;
-        Debug.Log("PAUSE SLIDE");
         return;
+    }
+
+    public void ResetSlide() 
+    {
+        netAcceleration = 0;
+        currentSpeed = 0;
+        slidePaused = false;
     }
 
     public bool IsPaused() { return slidePaused; }
 
-    IEnumerator LerpSquash(GameObject player) 
-    {
-        float timeElapsed = 0;
-        player.GetComponent<Collider>().isTrigger = true;
-        Vector3 startScale = player.transform.localScale;
-        Vector3 startPosition = player.transform.position;
-        while (timeElapsed < 0.2f) 
-        {
-            player.transform.localScale = Vector3.Lerp(startScale, new Vector3(2, 0.02f, 2), timeElapsed / 0.2f);
-            player.transform.position = Vector3.Lerp(startPosition, new Vector3(startPosition.x, 0, startPosition.z), timeElapsed/ 0.2f);
-            timeElapsed += Time.deltaTime;
-            yield return null;
-        }
-    }
+    public Vector3 GetVelocity() {  return currentSpeed * direction; }
 
-    IEnumerator LerpUnsquash(GameObject player) 
+    public void ApplyForce(Vector3 force) 
     {
-        float timeElapsed = 0;
-        player.GetComponent<Collider>().isTrigger = false;
-        Vector3 startScale = player.transform.localScale;
-        Vector3 startPosition = player.transform.position;
-        while (timeElapsed < 0.2f)
-        {
-            player.transform.localScale = Vector3.Lerp(startScale, new Vector3(1, 1, 1), timeElapsed / 0.2f);
-            player.transform.position = Vector3.Lerp(startPosition, new Vector3(startPosition.x, 0.5f, startPosition.z), timeElapsed / 0.2f);
-            timeElapsed += Time.deltaTime;
-            yield return null;
-        }
+        externalForce = Vector3.Dot(force, direction) / (direction.magnitude);
     }
 }

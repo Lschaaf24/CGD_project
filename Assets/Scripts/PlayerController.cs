@@ -19,6 +19,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float slipForce = 1f;
     [SerializeField] private float stunDuration = 2f;
 
+    [Range(0,20)]
+    [SerializeField] private float pullForce = 10.0f;
+
     [Header("Item Interaction")]
     [SerializeField] private LayerMask interactionLayers;
     [SerializeField] private float interactionRadius = 0.1f;
@@ -54,9 +57,15 @@ public class PlayerController : MonoBehaviour
 
     private GameObject closestObject = null;
     private GameObject interactedObject = null;
+    private GameObject grabbedBox = null;
+
 
     private bool isChargingThrow;
 
+
+    [SerializeField] private Animator animator;
+
+   
 
     private void Awake()
     {
@@ -125,36 +134,58 @@ public class PlayerController : MonoBehaviour
         lastMoveDirection = moveDirection;
     }
 
+    public void OnGrab(InputValue value) 
+    {
+        if(closestObject ==  null) return;
+        if(interactedObject == null) 
+        {
+            ObstacleMove slidingBox = closestObject.GetComponent<ObstacleMove>();
+            if (slidingBox && heldItem == null) 
+            {
+                if (value.isPressed) 
+                {
+                    grabbedBox = slidingBox.gameObject;
+                    //slidingBox.ResetSlide();
+                }
+
+            }
+            if (!value.isPressed)
+            {
+                grabbedBox = null;
+            }
+        }
+    }
+
     //Interaction input for the closest object/ interactable to the player
     public void OnInteract(InputValue value)
     {
         if (closestObject == null) return;
         Task task;
         Item item;
-        ObstacleMove box;
+        CargoBox box;
         if (interactedObject == null) 
         {
             task = closestObject.GetComponent<Task>();
             item = closestObject.GetComponent<Item>();
-            box = closestObject.GetComponent<ObstacleMove>();
-            if (box) 
+            box = closestObject.GetComponent<CargoBox>();
+            
+            if (box && heldItem != null && heldItem.isFish) 
             {
-                box.PauseSlide();
+                box.DepositFish(box, heldItem);
+                heldItem = null;
             }
             else if(item)
             {
                 ReceiveItem(item);
-               
             }
             else if (task && !inTask)
             {
                 if (task.EnterTask(this)) 
                 {
-                    if (!task.isTaskCompleted()) 
-                    {
-                        inTask = true;
-                        interactedObject = closestObject;
-                    }
+                    //Player is now occupied by task so inTask must be set to true
+                    inTask = true;
+                    interactedObject = closestObject;
+
                 }
             }
             inputIcon.targetObject = null;
@@ -252,6 +283,32 @@ public class PlayerController : MonoBehaviour
 
         rb.linearVelocity = velocity;
 
+        if (grabbedBox) 
+        {
+            ObstacleMove box = grabbedBox.GetComponent<ObstacleMove>();
+            box.ApplyForce(walkingDirection * pullForce );
+            Vector3 boxVelocity = box.GetVelocity();
+            rb.linearVelocity = new Vector3(boxVelocity.x, rb.linearVelocity.y, boxVelocity.z);
+
+        }
+
+        
+        // updates the animator speed using horizontal movement 
+        if (animator != null)
+        {
+
+            float horizontalSpeed = new Vector3(velocity.x, 0.0f, velocity.z).magnitude;
+            animator.SetFloat("Speed", horizontalSpeed);
+            
+        }
+
+        // Rotate the player to face the movement direction
+        if (moveDirection.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(moveDirection, Vector3.up);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 15f * Time.fixedDeltaTime);
+        }
+
     }
 
     //Detects the closest interactable object to the player and sets the input icon to that object
@@ -270,7 +327,11 @@ public class PlayerController : MonoBehaviour
 
             int priority = 0;
 
-            if (obj.GetComponent<ObstacleMove>() != null  && !(obj.GetComponent<ObstacleMove>().IsPaused())) 
+            //if (obj.GetComponent<ObstacleMove>() != null  && !(obj.GetComponent<ObstacleMove>().IsPaused())) 
+            //{
+            //    priority = 2;
+            //}
+            if(obj.GetComponent<CargoBox>() != null) 
             {
                 priority = 2;
             }
@@ -312,6 +373,8 @@ public class PlayerController : MonoBehaviour
                 if (!closestObject.GetComponent<RepairTask>() && GetHeldItem()) return; 
 
             }
+            if (closestObject.GetComponent<CargoBox>() && (heldItem == null || (heldItem != null && !heldItem.isFish))) return; 
+        
             inputIcon.targetObject = closestObject.transform;
             inputIcon.gameObject.SetActive(true);
             inputIcon.transform.SetAsLastSibling();
@@ -354,11 +417,10 @@ public class PlayerController : MonoBehaviour
         heldItem = item;
         heldItem.GetComponent<Collider>().enabled = false;
 
-
-        if (heldItem.GetItemData().GetType() == typeof(FishData))
+        if (heldItem.isFish)
         {
             weightDisplay.SetActive(true);
-            int weight = (int)heldItem.GetItemData().GetWeight();
+            int weight = (int)heldItem.GetWeight();
             weightDisplay.GetComponentInChildren<TMP_Text>().text = weight.ToString("0");
             StartCoroutine(WeightIconTimer(1));
         }

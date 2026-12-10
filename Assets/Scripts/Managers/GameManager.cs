@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour
 
 
     [Header("Quota timing Settings")]
-    [SerializeField] private float startDelay = 2f; 
+    [SerializeField] private float startDelay = 4f; 
     [SerializeField] private float minDelay = 8f; 
     [SerializeField] private float maxDelay = 12f;
 
@@ -127,14 +127,12 @@ public class GameManager : MonoBehaviour
     }
     private void HandleQuotaFailed(QuotaDataSO sO)
     {
-        Debug.Log("Failed Quota");
         //quotaManager.TryRandomGenerateQuota();
 
     }
 
     private void HandleQuotaCompleted(QuotaDataSO sO)
     {
-        Debug.LogWarning("Completed Quota");
         StartCoroutine(QuotaCompleteText());
         //Debug.Log("Completed Quota");
         //quotaManager.TryRandomGenerateQuota();
@@ -194,7 +192,7 @@ public class GameManager : MonoBehaviour
     {
         if(quotaRoutine == null) return;
 
-        StopCoroutine(QuotaScheduleRoutine());
+        StopCoroutine(quotaRoutine);
         quotaRoutine = null;
     }
 
