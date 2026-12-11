@@ -9,6 +9,14 @@ public class SeagullTask : Task
     private float savePercentage;
     [SerializeField] private float saveGain = 20f;
 
+    private SeagullBehavior seagullBehavior;
+
+    private bool canStartTask = false;
+
+    private void Start()
+    {
+        seagullBehavior = GetComponent<SeagullBehavior>();
+    }
 
     protected override void BeginTask()
     {
@@ -24,6 +32,11 @@ public class SeagullTask : Task
         sliderUI.gameObject.SetActive(false);
         savePercentage = 0f;
         interacting = false;
+    }
+
+    public override void LeaveTask(PlayerController player)
+    {
+       
     }
 
     public override void TaskAction()
@@ -43,6 +56,12 @@ public class SeagullTask : Task
     protected override void Update()
     {
         base.Update();
+
+        if (seagullBehavior.startTask)
+        {
+            canStartTask = true;
+        }
+
         if (interacting)
         {
             sliderUI.value = Mathf.Lerp(sliderUI.value, savePercentage / 100f, Time.deltaTime * 5f);

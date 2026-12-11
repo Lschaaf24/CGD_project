@@ -568,6 +568,10 @@ PrefabInstance:
       propertyPath: playstationInputIcon
       value: 
       objectReference: {fileID: 2971412425696754319}
+    - target: {fileID: 5804665223641237709, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
+      propertyPath: extendedInteractionRadius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 7181405563972284936, guid: 9f3163585b5094742ab7cedce80ae828, type: 3}
       propertyPath: m_SizeDelta.x
       value: 541.1

@@ -30,6 +30,7 @@ public class SeagullBehavior : MonoBehaviour
     [SerializeField] private float preDiveRadius = 3f;
 
     [Header("Collected Flight")]
+    [SerializeField] private float collectedCircleHeight = 2f;
     [SerializeField] private float escapeHeight = 3f;
     [SerializeField] private float collectedWaitTime = 2f;
     [SerializeField] private float collectedRadius = 2.5f;
@@ -41,7 +42,7 @@ public class SeagullBehavior : MonoBehaviour
 
     [Header("Orbit")]
     [SerializeField] private int orbitLoops = 2;
-    [SerializeField] private Transform centerMap;
+    //[SerializeField] private Transform centerMap;
 
     private float stateTimer;
     private Vector3 orbitCenter;
@@ -61,6 +62,10 @@ public class SeagullBehavior : MonoBehaviour
     private GameObject closestFish;
     private GameObject heldFish;
 
+    private Transform player;
+
+    public bool startTask;
+
     private Vector3 velocity;
     private float flightTime;
 
@@ -76,6 +81,11 @@ public class SeagullBehavior : MonoBehaviour
 
     }
 
+    private void Start()
+    {
+
+    }
+
 
     public void Update()
     {
@@ -85,7 +95,6 @@ public class SeagullBehavior : MonoBehaviour
         {
             FishDetection();
         }
-
 
         SeagullMovement();
 
@@ -126,22 +135,15 @@ public class SeagullBehavior : MonoBehaviour
 
     private void CollectFish()
     {
+        if(closestFish == null) return;
+
         heldFish = closestFish;
 
-        if(heldFish.transform.parent != null)
-        {
-            Transform playerTransform = heldFish.transform.parent;
-            playerTransform.position = holdItemPoint.position;
-            playerTransform.GetComponent<PlayerController>().enabled = false;
-
-
-        }
-        heldFish.transform.SetParent(transform);
-        heldFish.transform.position = holdItemPoint.position;
-        heldFish.GetComponent<Collider>().enabled = false;
-        
+        DropItems(false);
 
         currentState = SeagullState.collected;
+        startTask = true;
+
         stateTimer = 0f;
 
         orbitRadius = collectedRadius;
@@ -150,7 +152,7 @@ public class SeagullBehavior : MonoBehaviour
         //radialDirection.y = 0f;
         //radialDirection.Normalize();
 
-        orbitCenter = centerMap.position;
+        orbitCenter = orbitCenter + new Vector3(0, collectedCircleHeight, 0);
 
         //orbitStartAngle = Mathf.Atan2(radialDirection.z, radialDirection.x);
         orbitHeight = 0f;
@@ -311,6 +313,7 @@ public class SeagullBehavior : MonoBehaviour
         curveP1.y += escapeArcHeight;
         curveP2 = curveP3 - forward * (escapeDistance * 0.3f);
         curveP2.y += escapeArcHeight;
+
     }
     private void EscapeBezierMovement()
     {
@@ -330,12 +333,49 @@ public class SeagullBehavior : MonoBehaviour
         {
             Quaternion rotation = Quaternion.LookRotation(movement);
 
-            transform.rotation = Quaternion.Slerp(transform.rotation,rotation,Time.deltaTime * rotationSpeed);
+            transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * rotationSpeed);
         }
 
-        if (progress >= 1f)
+        if(progress >= 1f)
         {
-            currentState = SeagullState.chasing;
+
+            DropItems(true);
+            Destroy(gameObject);
+
+        } 
+    }
+
+    private void DropItems(bool drop)
+    {
+        if (drop)
+        {
+            if(player != null)
+            {
+                player.SetParent(null);
+                player.GetComponent<PlayerController>().enabled = true;
+                player.GetComponent<Rigidbody>().useGravity = true;
+                player = null;
+            }
+            if(heldFish != null)
+            {
+                heldFish = null;
+                Destroy(heldFish);
+            }
+        }
+        else
+        {
+            if (heldFish.transform.parent != null)
+            {
+                Transform playerTransform = heldFish.transform.parent;
+                player = playerTransform;
+                player.position = holdItemPoint.position;
+                player.SetParent(holdItemPoint);
+                player.GetComponent<PlayerController>().enabled = false;
+                player.GetComponent<Rigidbody>().useGravity = false;
+            }
+            heldFish.transform.SetParent(transform);
+            heldFish.transform.position = holdItemPoint.position;
+            heldFish.GetComponent<Collider>().enabled = false;
         }
     }
 

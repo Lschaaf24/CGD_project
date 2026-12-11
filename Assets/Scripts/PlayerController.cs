@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
     [Header("Item Interaction")]
     [SerializeField] private LayerMask interactionLayers;
     [SerializeField] private float interactionRadius = 0.1f;
+    [SerializeField] private float extendedInteractionRadius = 0.5f;
     [SerializeField] private float itemThrowHeight = 1f;
     [SerializeField] private float itemThrowSpeed = 10f;
 
@@ -316,6 +317,8 @@ public class PlayerController : MonoBehaviour
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, interactionRadius, interactionLayers);
 
+        Collider[] extendedColliders = Physics.OverlapSphere(transform.position, extendedInteractionRadius, interactionLayers);
+
         GameObject newClosest = null;
         float shortestDistancesSqr = float.MaxValue;
         int highestPriority = -1;
@@ -345,20 +348,35 @@ public class PlayerController : MonoBehaviour
                 priority = 0;
             }
 
-            if(priority > highestPriority) 
-            {
-                highestPriority = priority;
-                shortestDistancesSqr = sqrDist;
-                newClosest = obj;
-            }
-            else if(priority == highestPriority) 
-            {
-                if(sqrDist < shortestDistancesSqr) 
-                {
-                    shortestDistancesSqr = sqrDist;
-                    newClosest = obj;
-                }
-            }
+            CheckInteraction(obj, priority, sqrDist, ref newClosest, ref shortestDistancesSqr, ref highestPriority);
+
+
+            //if (priority > highestPriority) 
+            //{
+            //    highestPriority = priority;
+            //    shortestDistancesSqr = sqrDist;
+            //    newClosest = obj;
+            //}
+            //else if(priority == highestPriority) 
+            //{
+            //    if(sqrDist < shortestDistancesSqr) 
+            //    {
+            //        shortestDistancesSqr = sqrDist;
+            //        newClosest = obj;
+            //    }
+            //}
+        }
+
+        foreach (Collider collider in extendedColliders)
+        {
+            GameObject obj = collider.gameObject;
+            if(obj.GetComponent<SeagullTask>() == null) continue;
+
+            float sqrDist = (obj.transform.position - transform.position).sqrMagnitude;
+
+            int priority = 3;
+
+            CheckInteraction(obj, priority, sqrDist, ref newClosest, ref shortestDistancesSqr, ref highestPriority);
         }
 
         closestObject = newClosest;
@@ -392,9 +410,25 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void CheckInteraction(GameObject obj, int priority, float sqrDist, ref GameObject newClosest, ref float shortestDistancesSqr, ref int highestPriority)
+    {
+        if (priority > highestPriority)
+        {
+            highestPriority = priority;
+            shortestDistancesSqr = sqrDist;
+            newClosest = obj;
+        }
+        else if (priority == highestPriority && sqrDist < shortestDistancesSqr)
+        {
+            shortestDistancesSqr = sqrDist;
+            newClosest = obj;
+        }
+    }
+
     private void OnDrawGizmos()
     {
         Gizmos.DrawWireSphere(transform.position, interactionRadius);
+        Gizmos.DrawWireSphere(transform.position, extendedInteractionRadius);
     }
 
     public void TaskEject() 
