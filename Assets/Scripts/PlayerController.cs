@@ -254,6 +254,14 @@ public class PlayerController : MonoBehaviour
     
     private void FixedUpdate()
     {
+        // updates the animator speed using horizontal movement 
+        if (animator != null)
+        {
+            float horizontalSpeed = new Vector3(rb.linearVelocity.x, 0.0f, rb.linearVelocity.z).magnitude;
+            animator.SetFloat("Speed", horizontalSpeed);
+            animator.SetBool("Throwing", isChargingThrow);       
+        }
+
         InteractionDetection();
         if (isSliding || isStunned) return;
 
@@ -293,14 +301,6 @@ public class PlayerController : MonoBehaviour
         }
 
         
-        // updates the animator speed using horizontal movement 
-        if (animator != null)
-        {
-
-            float horizontalSpeed = new Vector3(velocity.x, 0.0f, velocity.z).magnitude;
-            animator.SetFloat("Speed", horizontalSpeed);
-            
-        }
 
         // Rotate the player to face the movement direction
         if (moveDirection.sqrMagnitude > 0.001f)
