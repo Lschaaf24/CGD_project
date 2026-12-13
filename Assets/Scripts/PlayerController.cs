@@ -204,7 +204,7 @@ public class PlayerController : MonoBehaviour
     //slide input
     public void OnSlide(InputValue value)
     {
-        if (!isSliding && moveDirection.magnitude > 0.1f && !isChargingThrow)
+        if (!isSliding && moveDirection.magnitude > 0.1f && !isChargingThrow && grabbedBox == null)
         {
             StartCoroutine(StartSlide());
         }
