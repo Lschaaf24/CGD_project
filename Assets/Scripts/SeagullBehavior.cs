@@ -339,13 +339,14 @@ public class SeagullBehavior : MonoBehaviour
         if(progress >= 1f)
         {
 
+            Destroy(heldFish);
             DropItems(true);
             Destroy(gameObject);
 
         } 
     }
 
-    private void DropItems(bool drop)
+    public void DropItems(bool drop)
     {
         if (drop)
         {
@@ -358,8 +359,9 @@ public class SeagullBehavior : MonoBehaviour
             }
             if(heldFish != null)
             {
+                heldFish.transform.SetParent(null);
+                heldFish.GetComponent<Collider>().enabled = true;
                 heldFish = null;
-                Destroy(heldFish);
             }
         }
         else

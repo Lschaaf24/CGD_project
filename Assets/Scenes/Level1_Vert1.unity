@@ -2207,7 +2207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1346615160686416589, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1428483393386468938, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
       propertyPath: m_Layer
@@ -2315,7 +2315,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8933103302967356207, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
       propertyPath: escapeArcHeight
-      value: 2
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8933103302967356207, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
+      propertyPath: collectedCircleHeight
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

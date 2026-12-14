@@ -20,6 +20,7 @@ public class SeagullTask : Task
 
     protected override void BeginTask()
     {
+        if (!canStartTask) return;
         base.BeginTask();
         sliderUI.gameObject.SetActive(true);
         sliderUI.value = savePercentage / 100f;
@@ -32,6 +33,7 @@ public class SeagullTask : Task
         sliderUI.gameObject.SetActive(false);
         savePercentage = 0f;
         interacting = false;
+        seagullBehavior.DropItems(true);
     }
 
     public override void LeaveTask(PlayerController player)

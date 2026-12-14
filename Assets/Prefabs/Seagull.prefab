@@ -458,6 +458,7 @@ MonoBehaviour:
   bankingAmount: 25
   preDiveDuration: 10
   preDiveRadius: 5
+  collectedCircleHeight: 2
   escapeHeight: 4
   collectedWaitTime: 10
   collectedRadius: 7
@@ -465,7 +466,7 @@ MonoBehaviour:
   escapeDistance: 8
   escapeArcHeight: 2
   orbitLoops: 2
-  centerMap: {fileID: 0}
+  startTask: 0
 --- !u!114 &1346615160686416589
 MonoBehaviour:
   m_ObjectHideFlags: 0
