@@ -9,6 +9,12 @@ using System.Collections;
 
 public class FishingTask: Task
 {
+    //Tutorial Code
+    public static event Action OnRodReady;
+    public static event Action OnReelStarted;
+    public static event Action OnFishCaught;
+
+
     float reelPercentage = 20;
     [SerializeField] float startReelPercentage = 20;
     [SerializeField] float reelGain = 7.5f;
@@ -53,6 +59,8 @@ public class FishingTask: Task
                 
                 }
                 EventManager.Instance.ChangeCounter(EventManager.SceneCounter.ReadyRods, 1);
+                OnRodReady?.Invoke();// Tutorial Code
+
             }
         }
 
@@ -91,7 +99,8 @@ public class FishingTask: Task
         lossRate = UnityEngine.Random.Range(minLossRate, maxLossRate);
         startTime = Time.time; 
          
-        SoundManager.PlaySound(SoundType.FishStart);
+        SoundManager.PlaySound(SoundType.FishStart);//Sound code
+        OnReelStarted?.Invoke(); // Tutorial Code
         
     }
 
@@ -106,7 +115,8 @@ public class FishingTask: Task
             isCompleted = true;
             EndTask();
            
-            SoundManager.PlaySound(SoundType.Splash);
+            SoundManager.PlaySound(SoundType.Splash);// Sound Code
+            OnFishCaught?.Invoke(); // Tutorial Code
             
         }
     }

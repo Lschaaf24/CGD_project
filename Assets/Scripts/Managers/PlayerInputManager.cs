@@ -10,6 +10,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private List<Transform> spawnPoints;
 
     private HashSet<Gamepad> joinedGamePads = new HashSet<Gamepad>();
+    [SerializeField] private Transform tutorialCanvas; //Tutorial Code
 
     [SerializeField] List<Color> hatColors;
     int playerCount = 0;
@@ -27,9 +28,16 @@ public class PlayerInputManager : MonoBehaviour
                 
 
                 player.transform.position = spawnPoints[spawn].position;
+                if(spawn == 0) //Tutorial code
+                {
+                    tutorialCanvas.SetParent(player.transform, false);
+                    tutorialCanvas.localPosition = new Vector3(0, 2f, 0);
+                }
+
                 player.SwitchCurrentActionMap("Player");
                 joinedGamePads.Add(gamepad);
                 spawn++;
+
 
                 player.GetComponent<PlayerController>().AssignControllerType(gamepad);
             }

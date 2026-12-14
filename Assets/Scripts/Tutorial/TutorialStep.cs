@@ -6,69 +6,108 @@ using System;
 public class TutorialStep : MonoBehaviour
 {
 
-    [SerializeField] private GameObject fishLight;
-    [SerializeField] private GameObject fishText;
-    [SerializeField] private Color matchColor = Color.green;
-    [SerializeField] private Color noMatchColor = Color.red;
-   
-    [SerializeField] private DialogueTyper dialogue;
-   
-    private Light lightComponent;
-
-    // [SerializeField] private GameObject bucketLight;
-    //[SerializeField] private GameObject bucketText;
-
-
-    [SerializeField] private float textDuration = 8f;
-    [SerializeField] private float lightDuration = 4f;
-
-    private void Awake()
+    [System.Serializable]
+    public class StepUI 
     {
-        lightComponent = fishLight.GetComponentInChildren<Light>(true);
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public void Start()
-    {
-        fishLight.SetActive(false);
-        fishText.SetActive(false);
-        string dialoguet = "Well done";
-        dialogue.StartDialogue(dialoguet);
-        fishText.SetActive(false);
-
-        //bucketLight.SetActive(false);
-        //bucketText.SetActive(false);
-    }
-    public void FishPickedUpTutorial() 
-    {
-        StopAllCoroutines();
-        //fishLight.SetActive(true);
-      //  StartCoroutine(ShowText(fishText));
-        StartCoroutine(RunFishStep());
-
-    }
-    private IEnumerator RunFishStep()
-    {
-        fishLight.SetActive(true);
-        fishText.SetActive(true);
-
-        yield return new WaitForSeconds(textDuration);
-        dialogue.StartDialogue("Well Done");
-
-
-        fishText.SetActive(false);
-        fishLight.SetActive(false);
-    }
-
-    private IEnumerator ShowText(GameObject text)
-    {
-        text.SetActive(true);
-        yield return new WaitForSeconds(textDuration);
-        text.SetActive(false);
-    }
-    // Update is called once per frame
-    void Update()
-    {
+        public GameObject text;
+        public GameObject light;
+        public void Set(bool on) 
+        {
+        if(text!=null) text.SetActive(on);
+        if(light!=null) light.SetActive(on);
         
-    }
+        
+        }
     
+    }
+    [SerializeField] private StepUI RodReady;
+    [SerializeField] private StepUI reeling;
+    [SerializeField] private StepUI caught;      
+    [SerializeField] private StepUI fishPickup;    
+    [SerializeField] private StepUI bucketPickup;
+
+    [SerializeField] private float caughtDuration = 6f;
+    [SerializeField] private float pickupDuration = 8f;
+
+    private bool rodReadyDone, reelingDone, caughtDone, fishDone, bucketDone;
+    private StepUI current;
+    private Coroutine hideRoutine;
+
+    private void OnEnable()
+    {
+        FishingTask.OnRodReady += HandleRodReady;
+        FishingTask.OnReelStarted += HandleReelStarted;
+        FishingTask.OnFishCaught += HandleFishCaught;
+
+    }
+
+    private void OnDisable()
+    {
+        FishingTask.OnRodReady -= HandleRodReady;
+        FishingTask.OnReelStarted -= HandleReelStarted;
+        FishingTask.OnFishCaught -= HandleFishCaught;
+    }
+    private void Start()
+    {
+        RodReady.Set(false);
+        reeling.Set(false);
+        caught.Set(false);
+        fishPickup.Set(false);
+        bucketPickup.Set(false);
+    }
+    private void HandleRodReady()
+    {
+        if (rodReadyDone) return;
+        rodReadyDone = true;
+        Show(RodReady);
+    }
+    private void HandleReelStarted()
+    {
+        if (reelingDone) return;
+        reelingDone = true;
+        Show(reeling);
+    }
+
+    private void HandleFishCaught()
+    {
+        if (caughtDone) return;
+        caughtDone = true;
+        Show(caught, caughtDuration);
+    }
+    public void ItemPickedUp(PickupAlert.ItemType type)
+    {
+        switch (type)
+        {
+            case PickupAlert.ItemType.Fish:
+                if (fishDone) return;
+                fishDone = true;
+                Show(fishPickup, pickupDuration);
+                break;
+
+            case PickupAlert.ItemType.Bucket:
+                if (bucketDone) return;
+                bucketDone = true;
+                Show(bucketPickup, pickupDuration);
+                break;
+        }
+    }
+    private void Show(StepUI step, float duration = 0f)
+    {
+        if (hideRoutine != null) StopCoroutine(hideRoutine);
+        if (current != null) current.Set(false);
+
+        current = step;
+        current.Set(true);
+
+        if (duration > 0f) hideRoutine = StartCoroutine(HideAfter(step, duration));
+    }
+    private IEnumerator HideAfter(StepUI step, float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        step.Set(false);
+        if (current == step) current = null;
+        hideRoutine = null;
+    }
+
+
 }
