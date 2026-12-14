@@ -64,7 +64,7 @@ public class PlayerController : MonoBehaviour
 
 
     [SerializeField] private Animator animator;
-
+    [SerializeField] private Transform spawnPoint;
    
 
     private void Awake()
@@ -512,4 +512,15 @@ public class PlayerController : MonoBehaviour
             inputIcon = xboxInputIcon;
         
     }
+
+    public Transform GetPlayerSpawnPoint()
+    {
+        return spawnPoint;
+    }
+
+    public void SetPlayerSpawnPoint(Transform spawn)
+    {
+        spawnPoint = spawn;
+    }
+
 }

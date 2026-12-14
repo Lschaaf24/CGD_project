@@ -83,7 +83,9 @@ public class PlayerInputManager : MonoBehaviour
             AssignHatColour(player.GetComponent<PlayerController>(), playerinfo.playerNum);
             
             player.transform.position = spawnPoints[playerinfo.playerNum].position;
-            
+
+            player.GetComponent<PlayerController>().SetPlayerSpawnPoint(spawnPoints[playerinfo.playerNum]);
+
             player.SwitchCurrentActionMap("Player");
             
             joinedGamePads.Add(playerinfo.gamepad);

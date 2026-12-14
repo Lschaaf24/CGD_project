@@ -16,7 +16,7 @@ public class QuotaManager : MonoBehaviour
     public event Action OnQuotaSDGFailed;
     public event Action OnQuotaSDGPassed;
     [Header("Refs")]
-    [SerializeField] private BasketTask basket;
+    //[SerializeField] private BasketTask basket;
     [SerializeField] private DeathBox deathbox;
     [SerializeField] private CanvasGroup captainUI;
     [SerializeField] private TMP_Text captainWeightTxt;
@@ -158,14 +158,14 @@ public class QuotaManager : MonoBehaviour
 
     void OnEnable() // used for basket invokes and SDG scoring via fish and cargo going off the ship
     {
-        basket.OnFishCollected += HandleFishCollected;
+        //basket.OnFishCollected += HandleFishCollected;
         deathbox.OnFishEntered += HandleFishRelease;
         deathbox.OnCargoEntered += HandleCargoReleased;
     }
 
     void OnDisable() // used for when the quotamanager is ever removed so the subscriptions remove themselves
     {
-        basket.OnFishCollected -= HandleFishCollected;
+        //basket.OnFishCollected -= HandleFishCollected;
         deathbox.OnFishEntered -= HandleFishRelease;
         deathbox.OnCargoEntered -= HandleCargoReleased;
     }

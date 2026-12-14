@@ -25,9 +25,15 @@ public class DeathBox : MonoBehaviour
     {
         other.GetComponent<ObstacleMove>()?.ResetSlide();
 
-        if (other.CompareTag("Player") || other.TryGetComponent<BucketItem>(out _))
+        if (other.TryGetComponent<BucketItem>(out _))
         {
-            StartCoroutine(RespawnObject(other.transform));
+            StartCoroutine(RespawnObject(other.transform,respawnPos.transform));
+            return;
+        }
+
+        if (other.CompareTag("Player"))
+        {
+            StartCoroutine(RespawnObject(other.transform,other.GetComponent<PlayerController>().GetPlayerSpawnPoint()));
             return;
         }
 
@@ -53,14 +59,14 @@ public class DeathBox : MonoBehaviour
 
     
 
-    private IEnumerator RespawnObject(Transform go)
+    private IEnumerator RespawnObject(Transform go,Transform respawn)
     {
         yield return new WaitForSeconds(1);
 
         if (go == null)
             yield return null;
 
-        go.position = respawnPos.transform.position;
+        go.position = respawn.position;
         if (go.GetComponent<Rigidbody>() != null)
         {
             go.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
