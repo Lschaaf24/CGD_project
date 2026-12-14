@@ -65,7 +65,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
-   
+    [SerializeField] private Transform fishSocket;
+
 
     private void Awake()
     {
@@ -113,6 +114,9 @@ public class PlayerController : MonoBehaviour
         if (!keepHeldItem)
         {
             heldItem.GetComponent<Collider>().enabled = true;
+
+   
+
         }
 
         heldItem.SetThrower(this);
@@ -259,7 +263,8 @@ public class PlayerController : MonoBehaviour
         {
             float horizontalSpeed = new Vector3(rb.linearVelocity.x, 0.0f, rb.linearVelocity.z).magnitude;
             animator.SetFloat("Speed", horizontalSpeed);
-            animator.SetBool("Throwing", isChargingThrow);       
+            animator.SetBool("Throwing", isChargingThrow);
+            animator.SetBool("HasFish", heldItem != null);
         }
 
         InteractionDetection();
@@ -414,12 +419,18 @@ public class PlayerController : MonoBehaviour
 
         item.ResetThrowerCollision();
 
-        item.transform.SetParent(transform, false);
+        // sets the fish item to the empty hand of the parent object
+
+        /*item.transform.SetParent(transform, false);*/
+        item.transform.SetParent(fishSocket, false);
+        /*item.transform.localPosition = Vector3.zero;
+        item.transform.localRotation = Quaternion.identity;*/
         heldItem = item;
         heldItem.GetComponent<Collider>().enabled = false;
 
         if (heldItem.isFish)
         {
+
             weightDisplay.SetActive(true);
             int weight = (int)heldItem.GetWeight();
             weightDisplay.GetComponentInChildren<TMP_Text>().text = weight.ToString("0");
