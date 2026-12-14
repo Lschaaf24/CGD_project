@@ -367,22 +367,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
   RodReady:
-    text: {fileID: 1860286990}
+    text: {fileID: 0}
     light: {fileID: 0}
   reeling:
-    text: {fileID: 715355899}
+    text: {fileID: 0}
     light: {fileID: 0}
   caught:
-    text: {fileID: 537637043}
+    text: {fileID: 0}
     light: {fileID: 0}
   fishPickup:
-    text: {fileID: 1187162140}
-    light: {fileID: 1248331753}
+    text: {fileID: 0}
+    light: {fileID: 0}
   bucketPickup:
     text: {fileID: 0}
     light: {fileID: 0}
-  caughtDuration: 5
-  pickupDuration: 5
+  caughtDuration: 6
+  pickupDuration: 8
 --- !u!4 &169134478
 Transform:
   m_ObjectHideFlags: 0
@@ -672,11 +672,11 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 0}
+    TrackingTarget: {fileID: 1701007395}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 16.91
+    FieldOfView: 12.64
     OrthographicSize: 10
     NearClipPlane: 0.1
     FarClipPlane: 5000
@@ -703,13 +703,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 422138039}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.09068284, y: 0.8947993, z: -0.21234621, w: -0.3821257}
-  m_LocalPosition: {x: 14.47, y: 13.99, z: 40.37}
+  m_LocalRotation: {x: -0.08084351, y: 0.89748514, z: -0.18504354, w: -0.39210147}
+  m_LocalPosition: {x: 14.85, y: 13.99, z: 39.97}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 26.7, y: 226.25, z: 0}
+  m_LocalEulerAnglesHint: {x: 23.3, y: 227.2, z: 0}
 --- !u!1 &445865963 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7477414746789423611, guid: 3fb7d174e1f73424e90c494bc86c9184, type: 3}
@@ -3405,6 +3405,7 @@ GameObject:
   - component: {fileID: 1462529383}
   - component: {fileID: 1462529382}
   - component: {fileID: 1462529384}
+  - component: {fileID: 1462529385}
   m_Layer: 0
   m_Name: CutsceneManager
   m_TagString: Untagged
@@ -3422,18 +3423,21 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: f8f321d00beca6f41b90454c180f2ffd, type: 2}
-  m_InitialState: 0
+  m_InitialState: 1
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: -7902676138882144199, guid: f8f321d00beca6f41b90454c180f2ffd, type: 2}
-    value: {fileID: 1701007394}
   - key: {fileID: -6656670665879858843, guid: f8f321d00beca6f41b90454c180f2ffd, type: 2}
     value: {fileID: 1462529384}
+  - key: {fileID: -2519042746771695314, guid: f8f321d00beca6f41b90454c180f2ffd, type: 2}
+    value: {fileID: 1701007394}
+  - key: {fileID: -5817687663484267198, guid: f8f321d00beca6f41b90454c180f2ffd, type: 2}
+    value: {fileID: 457048554}
   m_ExposedReferences:
     m_References:
     - c45d72cbd252a354f9a9c7ab14a42e7d: {fileID: 0}
+    - 00e3dc8a906665743b99647a36f4522b: {fileID: 422138040}
     - b63fb031c53706645b6ab18e94b6a367: {fileID: 0}
     - b63976b1db1824f4391a9fceb631f738: {fileID: 0}
 --- !u!4 &1462529383
@@ -3483,6 +3487,24 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 11400000, guid: 2a38b11b16404ad46ac6bf9ca6968125, type: 2}
+--- !u!114 &1462529385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462529381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cee1395269135647988df4b0e9dacb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialCutsceneController
+  director: {fileID: 1462529382}
+  scriptsToDisable:
+  - {fileID: 2028947538}
+  - {fileID: 2143482854}
+  uiToHide:
+  - {fileID: 515063740}
 --- !u!1001 &1465607730
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4138,6 +4160,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!4 &1701007395 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7424453533849659218, guid: ab0fa1275f22ca846941bb0346c9b2c1, type: 3}
+  m_PrefabInstance: {fileID: 1701007392}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1802752867 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8680035483499352734, guid: bec7fe2338a8c174593f30421149b525, type: 3}
@@ -4705,6 +4732,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0eb116fb083f0c2418d0f1593695cd52, type: 3}
+--- !u!114 &2028947538 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6760526218914849870, guid: 0eb116fb083f0c2418d0f1593695cd52, type: 3}
+  m_PrefabInstance: {fileID: 2028947537}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621567455fd1c4ceb811cc8a00b6a1a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInputManager
 --- !u!1001 &2033132827
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5046,6 +5084,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 465726789}
   m_SourcePrefab: {fileID: 100100000, guid: 482d30e502236b2499d46d5ea762c415, type: 3}
+--- !u!114 &2143482854 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1605801896487963931, guid: 08b61ec9ee27cc847a64c460ca9a405c, type: 3}
+  m_PrefabInstance: {fileID: 1272546282}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4c8618b15ab49d4f9264051062f5ae0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventManager
 --- !u!1001 &7190280255402641684
 PrefabInstance:
   m_ObjectHideFlags: 0

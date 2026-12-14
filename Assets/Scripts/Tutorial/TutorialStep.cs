@@ -20,6 +20,8 @@ public class TutorialStep : MonoBehaviour
         }
     
     }
+
+    // Different steps in the tutorial
     [SerializeField] private StepUI RodReady;
     [SerializeField] private StepUI reeling;
     [SerializeField] private StepUI caught;      
@@ -29,8 +31,9 @@ public class TutorialStep : MonoBehaviour
     [SerializeField] private float caughtDuration = 6f;
     [SerializeField] private float pickupDuration = 8f;
 
+    // Tracks which tutorial steps have been done
     private bool rodReadyDone, reelingDone, caughtDone, fishDone, bucketDone;
-    private StepUI current;
+    private StepUI current; // stores whichever tutorial is active
     private Coroutine hideRoutine;
 
     private void OnEnable()
