@@ -10,10 +10,16 @@ public class SeagullEvent : GameEvent
     {
         isActive = true;
 
-        GameObject seagull = Instantiate(seagullPrefab);
-        int i = Random.Range(0, seagullSpawnPoints.Count - 1);
-        Transform spawnPoint = seagullSpawnPoints[i];
-        seagull.transform.position = spawnPoint.position;
+        GameObject[] fish = GameObject.FindGameObjectsWithTag("Fish");
+
+        if(fish.Length > 0)
+        {
+            GameObject seagull = Instantiate(seagullPrefab);
+            int i = Random.Range(0, seagullSpawnPoints.Count - 1);
+            Transform spawnPoint = seagullSpawnPoints[i];
+            seagull.transform.position = spawnPoint.position;
+
+        }
 
     }
     public override void EndEvent()
