@@ -2201,61 +2201,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 140003601717763676, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1346615160686416589, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1428483393386468938, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1460513724209358013, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1492196089937255001, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 2848112805059913183, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3826632818365447264, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
       propertyPath: m_Name
       value: Seagull
-      objectReference: {fileID: 0}
-    - target: {fileID: 3826632818365447264, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4208706845614106945, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 5702509049886685933, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5777305468921564524, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 5918750738570860663, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6149356219427679300, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_UseGravity
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6219558185659546990, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7789070823162056283, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2296,30 +2244,6 @@ PrefabInstance:
     - target: {fileID: 7789070823162056283, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8253139954490866957, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 8933103302967356207, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: centerMap
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8933103302967356207, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: diveHeight
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8933103302967356207, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: escapeHeight
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 8933103302967356207, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: escapeArcHeight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8933103302967356207, guid: 130aa3aa67a07bf45a4b98f89e00800a, type: 3}
-      propertyPath: collectedCircleHeight
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
