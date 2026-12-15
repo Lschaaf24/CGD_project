@@ -17,7 +17,7 @@ public class ScreenSpaceIcon : MonoBehaviour
 
     void LateUpdate()
     {
-        if (targetObject == null) return;
+        if (targetObject == null || mainCam != null) return;
         Vector3 screenPos = mainCam.WorldToScreenPoint(targetObject.position + worldOffset);
         transform.position = screenPos;
     }
