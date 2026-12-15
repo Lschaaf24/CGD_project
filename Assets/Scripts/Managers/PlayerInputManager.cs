@@ -37,12 +37,14 @@ public class PlayerInputManager : MonoBehaviour
 
             }
         }*/
+        if(playerCount >= 4) { return; }
         foreach (var gamepad in Gamepad.all)
         {
             if (gamepad.buttonSouth.wasPressedThisFrame && !joinedGame)
             {
                 SpawnPlayers();
                 joinedGame = true;
+                playerCount++;
             }
 
         }

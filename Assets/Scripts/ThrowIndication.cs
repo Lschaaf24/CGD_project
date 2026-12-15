@@ -6,7 +6,7 @@ public class ThrowIndication : MonoBehaviour
     [SerializeField] private Image chargeMeter;
     [SerializeField] private RectTransform arrow;
 
-    [SerializeField] private float arrowDistance = 300f;
+    [SerializeField] private float arrowDistance = 3f;
 
     private Vector3 currentDirection = Vector3.forward;
 
@@ -38,7 +38,7 @@ public class ThrowIndication : MonoBehaviour
             currentDirection.x
         ) * Mathf.Rad2Deg;
 
-        arrow.localRotation = Quaternion.Euler(0f, 0f, angle - 90f);
+        arrow.localRotation = Quaternion.Euler(0f, 0f, angle + 90f);
 
     }
 
