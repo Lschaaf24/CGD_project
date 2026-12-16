@@ -9,9 +9,10 @@ public class Item : MonoBehaviour
     [SerializeField] protected float minSpeedMult = 0.0f;
     [SerializeField] protected float maxSpeedMult = 1f;
 
-    [SerializeField] private ItemData itemType;
+    [SerializeField] private ItemData itemData;
 
     [SerializeField] private int weight;
+    public bool isFish = false;
 
     protected float throwSpeedMult;
     protected Rigidbody rb;
@@ -25,17 +26,18 @@ public class Item : MonoBehaviour
 
     private float signOfCharge = 1f;
 
+
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
 
-     
-        weight = itemType.GenerateWeight();
+        weight = itemData.GetWeight();
+        isFish = itemData.GetType() == typeof(FishData);
 
-        if (itemType is FishData FishData)
+        if (isFish)
         {
-            float sizeMultiplier = FishData.GetScaleForWeight(weight);
-            transform.localScale *= sizeMultiplier;
+            var fishData = (FishData)itemData;
+            transform.localScale *= fishData.GetScaleForWeight(weight);
         }
     }
 
@@ -86,6 +88,8 @@ public class Item : MonoBehaviour
         isCharging = false;
         //Debug.Log("Direction: " + direction);
         ThrowItem(direction, throwHeight, throwSpeed);
+
+        GetComponent<ObstacleMove>()?.ResetSlide();
     }
 
     protected virtual void ThrowItem(Vector3 direction, float throwHeight, float throwSpeed)
@@ -161,7 +165,7 @@ public class Item : MonoBehaviour
     }
     public ItemData GetItemData() 
     {
-        return itemType;
+        return itemData;
     }
 
     public int GetWeight() 

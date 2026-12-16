@@ -8,10 +8,6 @@ public class ItemData : ScriptableObject
     [SerializeField] private Mesh itemMesh;
     public string itemName;
 
-    virtual public int GenerateWeight()
-    {
-        return itemWeight;
-    }
 
     virtual public int GetWeight() { return itemWeight; }
 

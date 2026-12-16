@@ -188,5 +188,5 @@ MonoBehaviour:
   maxChargeTime: 1.2
   minSpeedMult: 0.5
   maxSpeedMult: 1
-  itemType: {fileID: 11400000, guid: f0bc8b76457e48d49b37c6d0a05f35e2, type: 2}
+  itemData: {fileID: 11400000, guid: f0bc8b76457e48d49b37c6d0a05f35e2, type: 2}
   weight: 0

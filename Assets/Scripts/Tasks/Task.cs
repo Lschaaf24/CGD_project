@@ -131,14 +131,12 @@ public class Task : MonoBehaviour
 
         if (takeItem)
         {
-            Debug.Log("current item:" + currentItem);
             currentItem = player.SwapItem(currentItem, base.transform);
            
             if (currentItem == null) return false;
         }
 
 
-        Debug.Log("ENTERED");
         if(currentPlayers < playersRequired) 
         {
             engagedPlayers.Add(player);
@@ -153,7 +151,6 @@ public class Task : MonoBehaviour
     }
     protected virtual void EndTask()
     {
-        Debug.Log("TASK COMPLETED");
         if(reward != null) 
         {
             Vector3 ejectDirection = Vector3.zero;//(transform.up * 10) - (transform.forward * 3);

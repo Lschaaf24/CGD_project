@@ -9,6 +9,7 @@ TagManager:
   - Item
   - Event
   - Input Icon
+  - Fish
   layers:
   - Default
   - TransparentFX

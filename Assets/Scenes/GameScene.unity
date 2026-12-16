@@ -2609,6 +2609,10 @@ PrefabInstance:
       propertyPath: spawnPoint
       value: 
       objectReference: {fileID: 4899360758822541657}
+    - target: {fileID: 3025385611965106639, guid: 0eb116fb083f0c2418d0f1593695cd52, type: 3}
+      propertyPath: playerPrefab
+      value: 
+      objectReference: {fileID: 2790241037408114468, guid: 32d9e79da54d4784caafbaabad27b0ec, type: 3}
     - target: {fileID: 6398235874066022827, guid: 0eb116fb083f0c2418d0f1593695cd52, type: 3}
       propertyPath: m_Name
       value: PlayerInputManager

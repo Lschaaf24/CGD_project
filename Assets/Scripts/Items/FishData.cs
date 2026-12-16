@@ -11,14 +11,10 @@ public class FishData : ItemData
     [SerializeField, Min(0.01f)] private float minimunScale = 0.75f;
     [SerializeField, Min(0.01f)] private float maximumScale = 3f;
 
-    override public int GenerateWeight()
-    {
-        return Random.Range(minWeight, maxWeight);
-    }
 
     public override int GetWeight()
     {
-        return base.GetWeight();
+        return Random.Range(minWeight, maxWeight);
     }
 
     public float GetScaleForWeight(int weight)

@@ -10,8 +10,6 @@ public enum SoundType
      FishPickup,
      Splash,
 }
-
-
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager instance;
